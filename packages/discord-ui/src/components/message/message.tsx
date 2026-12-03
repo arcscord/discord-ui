@@ -14,6 +14,7 @@ import { ThreadPreview } from "../thread/thread-preview";
 import { MessageContent } from "./message-content";
 import { MessageFrame } from "./message-frame";
 import { MessageHeader } from "./message-header";
+import { MessageGutterTime } from "./message-timestamp";
 import { Reactions } from "./reactions";
 import { ReplyPreview } from "./reply-preview";
 
@@ -25,11 +26,22 @@ export type MessageProps = ComponentHandlers & MessageInteractionHandlers & {
   onThreadOpen?: ((id: string) => void) | undefined;
   activeThreadId?: string | undefined;
   showThreadPreview?: boolean | undefined;
+  /** Continues the previous message's group: hides the avatar and header. Ignored for replies. */
+  grouped?: boolean | undefined;
 };
 
-export function Message({ onUserClick, onUserContextMenu, onMentionClick, onMentionContextMenu, onMessageContextMenu, message, selectValues, onEphemeralDismiss, onReactionToggle, onThreadOpen, activeThreadId, showThreadPreview = true, onButtonClick, onSelectChange, onPremiumClick }: MessageProps) {
+export function Message({ onUserClick, onUserContextMenu, onMentionClick, onMentionContextMenu, onMessageContextMenu, message, selectValues, onEphemeralDismiss, onReactionToggle, onThreadOpen, activeThreadId, showThreadPreview = true, grouped: requestedGrouped = false, onButtonClick, onSelectChange, onPremiumClick }: MessageProps) {
   const { referenceTime: reference, labels } = useDisplayOptions();
   const referenceTime = reference ?? message.timestamp;
+  const grouped = requestedGrouped && !message.reply;
+  const edited = message.edited
+    ? <span className="dui-message-edited">{labels.edited}</span>
+    : null;
+  const content = message.body.kind === "markdown"
+    ? <Markdown content={message.body.content} referenceTime={referenceTime} />
+    : message.body.kind === "text"
+      ? <MessageContent content={message.body.content} />
+      : null;
   return (
     <MentionInteractionContext value={{ onMentionClick, onMentionContextMenu }}>
       <MessageFrame
@@ -41,8 +53,18 @@ export function Message({ onUserClick, onUserContextMenu, onMentionClick, onMent
         reply={message.reply
           ? <ReplyPreview reply={message.reply} onUserClick={onUserClick} onUserContextMenu={onUserContextMenu} />
           : undefined}
-        avatar={<Avatar tabIndex={-1} author={message.author} onUserClick={onUserClick} onUserContextMenu={onUserContextMenu} />}
-        header={<MessageHeader onUserClick={onUserClick} onUserContextMenu={onUserContextMenu} author={message.author} timestamp={message.timestamp} edited={message.edited} />}
+        grouped={grouped}
+        avatar={grouped
+          ? (
+              <>
+                <span className="dui-sr-only">{message.author.displayName}</span>
+                <MessageGutterTime timestamp={message.timestamp} />
+              </>
+            )
+          : <Avatar tabIndex={-1} author={message.author} onUserClick={onUserClick} onUserContextMenu={onUserContextMenu} />}
+        header={grouped
+          ? undefined
+          : <MessageHeader onUserClick={onUserClick} onUserContextMenu={onUserContextMenu} author={message.author} timestamp={message.timestamp} />}
         hasThread={showThreadPreview && Boolean(message.thread)}
         footer={(
           <>
@@ -73,10 +95,20 @@ export function Message({ onUserClick, onUserContextMenu, onMentionClick, onMent
         )}
       >
         {message.body.kind === "components-v2"
-          ? <MessageComponents messageId={message.id} selectValues={selectValues} components={message.body.components} referenceTime={referenceTime} onButtonClick={onButtonClick} onSelectChange={onSelectChange} onPremiumClick={onPremiumClick} />
-          : message.body.kind === "markdown"
-            ? <Markdown content={message.body.content} referenceTime={referenceTime} />
-            : <MessageContent content={message.body.content} />}
+          ? (
+              <>
+                <MessageComponents messageId={message.id} selectValues={selectValues} components={message.body.components} referenceTime={referenceTime} onButtonClick={onButtonClick} onSelectChange={onSelectChange} onPremiumClick={onPremiumClick} />
+                {edited}
+              </>
+            )
+          : message.edited
+            ? (
+                <div className="dui-message-edited-content">
+                  {content}
+                  {edited}
+                </div>
+              )
+            : content}
         {message.media?.length
           ? <MediaGallery items={message.media} />
           : null}

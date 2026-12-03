@@ -9,6 +9,7 @@ type MessageFramePropsInput = {
   hasThread?: boolean;
   ephemeral?: boolean;
   mentioned?: boolean;
+  grouped?: boolean;
   reply?: VNodeChild;
   avatar?: VNodeChild;
   header?: VNodeChild;
@@ -22,6 +23,7 @@ export const MessageFrame = defineRenderer<MessageFrameProps, MessageFramePropsI
   "hasThread",
   "ephemeral",
   "mentioned",
+  "grouped",
 ], [
   "children",
   "avatar",
@@ -30,7 +32,7 @@ export const MessageFrame = defineRenderer<MessageFrameProps, MessageFramePropsI
   "footer",
 ], (input, display) => {
   return () => {
-    const { onContextMenu, avatar, reply, header, footer, children, ephemeral = false, mentioned = false, hasThread = false } = input(true);
+    const { onContextMenu, avatar, reply, header, footer, children, ephemeral = false, mentioned = false, grouped = false, hasThread = false } = input(true);
     const { resolvedTheme, scoped, labels } = display;
     return (
       <article
@@ -47,6 +49,7 @@ export const MessageFrame = defineRenderer<MessageFrameProps, MessageFramePropsI
         class={`${scoped ? "" : "arcscord-discord-ui "}dui-message`}
         data-ephemeral={ephemeral || undefined}
         data-mentioned={mentioned || undefined}
+        data-grouped={grouped || undefined}
         aria-label={mentioned ? labels.mentionedMessage : undefined}
         data-has-thread={hasThread || undefined}
         data-theme={resolvedTheme.name}

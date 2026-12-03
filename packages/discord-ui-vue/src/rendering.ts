@@ -44,6 +44,7 @@ export function defineRenderer<P extends object, Input extends object = P, S ext
     "mentioned",
     "hasThread",
     "showThreadPreview",
+    "grouped",
     "showDateSeparators",
     "showThreadPreviews",
     "active",

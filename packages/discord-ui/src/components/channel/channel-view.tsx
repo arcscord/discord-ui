@@ -29,13 +29,15 @@ export type ChannelViewProps = ComponentHandlers & MessageInteractionHandlers & 
   composerDisabled?: boolean;
   autoScroll?: boolean;
   showDateSeparators?: boolean;
+  /** Groups consecutive messages from one author within this many minutes; `0` disables grouping. */
+  groupWindowMinutes?: number | undefined;
 };
 
 export function ChannelView(props: ChannelViewProps) {
   return <ChannelViewContent key={props.channel.id} {...props} />;
 }
 
-function ChannelViewContent({ onUserClick, onUserContextMenu, onMentionClick, onMentionContextMenu, onMessageContextMenu, selectValuesByMessage, onEphemeralDismiss, onButtonClick, onSelectChange, onPremiumClick, channel, activeThreadId, onThreadOpen, onThreadClose, onReactionToggle, height = 560, header, composer, onSend, onThreadSend, commands, onSlashCommand, composerDisabled = false, autoScroll = true, showDateSeparators = true }: ChannelViewProps) {
+function ChannelViewContent({ onUserClick, onUserContextMenu, onMentionClick, onMentionContextMenu, onMessageContextMenu, selectValuesByMessage, onEphemeralDismiss, onButtonClick, onSelectChange, onPremiumClick, channel, activeThreadId, onThreadOpen, onThreadClose, onReactionToggle, height = 560, header, composer, onSend, onThreadSend, commands, onSlashCommand, composerDisabled = false, autoScroll = true, showDateSeparators = true, groupWindowMinutes }: ChannelViewProps) {
   const { scoped, labels } = useDisplayOptions();
   const [draft, setDraft] = useState("");
   const { historyRef, updateFollowState } = useMessageScroll(channel.id, channel.messages.at(-1)?.id, autoScroll);
@@ -88,7 +90,7 @@ function ChannelViewContent({ onUserClick, onUserContextMenu, onMentionClick, on
             tabIndex={0}
             onScroll={event => updateFollowState(event.currentTarget)}
           >
-            <MessageList onUserClick={onUserClick} onUserContextMenu={onUserContextMenu} onMentionClick={onMentionClick} onMentionContextMenu={onMentionContextMenu} onMessageContextMenu={onMessageContextMenu} selectValuesByMessage={selectValuesByMessage} onEphemeralDismiss={onEphemeralDismiss} onButtonClick={onButtonClick} onSelectChange={onSelectChange} onPremiumClick={onPremiumClick} onReactionToggle={onReactionToggle} messages={channel.messages} showDateSeparators={showDateSeparators} onThreadOpen={openThread} activeThreadId={open?.id} availableThreadIds={availableThreads.map(thread => thread.id)} />
+            <MessageList onUserClick={onUserClick} onUserContextMenu={onUserContextMenu} onMentionClick={onMentionClick} onMentionContextMenu={onMentionContextMenu} onMessageContextMenu={onMessageContextMenu} selectValuesByMessage={selectValuesByMessage} onEphemeralDismiss={onEphemeralDismiss} onButtonClick={onButtonClick} onSelectChange={onSelectChange} onPremiumClick={onPremiumClick} onReactionToggle={onReactionToggle} messages={channel.messages} showDateSeparators={showDateSeparators} groupWindowMinutes={groupWindowMinutes} onThreadOpen={openThread} activeThreadId={open?.id} availableThreadIds={availableThreads.map(thread => thread.id)} />
           </div>
           {composer === false
             ? null
@@ -117,6 +119,7 @@ function ChannelViewContent({ onUserClick, onUserContextMenu, onMentionClick, on
                   : undefined}
                 composerDisabled={composerDisabled}
                 autoScroll={autoScroll}
+                groupWindowMinutes={groupWindowMinutes}
               />
             )
           : null}

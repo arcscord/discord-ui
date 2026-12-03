@@ -308,22 +308,24 @@ async function channel(runner: Runner): Promise<void> {
     await expect(composer).toHaveValue("Composing text");
     await composer.fill("");
   });
-  const events: NativeEvent[] = Array.from({ length: 20 }, (_, index) => ({
+  // Same-author notes are grouped, so enough of them are needed to overflow the history.
+  const noteCount = 40;
+  const events: NativeEvent[] = Array.from({ length: noteCount }, (_, index) => ({
     name: "send",
     args: [`Local note ${index + 1}`],
   }));
-  const populated = { ...initial, messageCount: 21 };
+  const populated = { ...initial, messageCount: initial.messageCount + noteCount };
   await runner.checkpoint("history-full", populated, events, async (document) => {
     const composer = document.getByRole("textbox", { name: "Message #trail", exact: true });
-    for (let index = 1; index <= 20; index++) {
+    for (let index = 1; index <= noteCount; index++) {
       await composer.fill(`Local note ${index}`);
       await composer.press("Enter");
     }
-    await expect(document.getByText("Local note 20", { exact: true })).toBeVisible();
+    await expect(document.getByText(`Local note ${noteCount}`, { exact: true })).toBeVisible();
     await expect.poll(() => history(document).evaluate(element => element.scrollHeight - element.clientHeight)).toBeGreaterThan(100);
     await expect.poll(() => history(document).evaluate(element => element.scrollHeight - element.clientHeight - element.scrollTop)).toBeLessThan(2);
   });
-  const reading = { ...populated, messageCount: 22 };
+  const reading = { ...populated, messageCount: populated.messageCount + 1 };
   const sent = [
     ...events,
     {

@@ -70,6 +70,39 @@ it("shows the localized edited marker only when edited is true, without an edit 
   expect(renderToStaticMarkup(<Message message={base} />)).not.toContain("dui-message-edited");
 });
 
+it("places the edited marker at the end of the message content", () => {
+  const html = renderToStaticMarkup(<Message message={{ ...base, edited: true }} />);
+  expect(html).toMatch(/<header class="dui-message-header">(?:(?!<\/header>).)*<\/header>/su);
+  expect(html.match(/<header[\s\S]*?<\/header>/u)?.[0]).not.toContain("dui-message-edited");
+  expect(html).toContain("<div class=\"dui-message-edited-content\"><div class=\"dui-markdown\">Here it is.</div><span class=\"dui-message-edited\">(edited)</span></div>");
+  const text = renderToStaticMarkup(
+    <Message message={{
+      ...base,
+      edited: true,
+      body: { kind: "text", content: "Plain" },
+    }}
+    />,
+  );
+  expect(text).toMatch(/<div class="dui-message-edited-content"><div class="dui-message-text">Plain<\/div><span class="dui-message-edited">/u);
+  const v2 = renderToStaticMarkup(
+    <Message message={{
+      id: base.id,
+      author: base.author,
+      timestamp: base.timestamp,
+      edited: true,
+      body: {
+        kind: "components-v2",
+        components: [
+          { id: "t", kind: "text-display", content: "Card" },
+        ],
+      },
+    }}
+    />,
+  );
+  expect(v2).not.toContain("dui-message-edited-content");
+  expect(v2.indexOf("Card")).toBeLessThan(v2.indexOf("dui-message-edited"));
+});
+
 it("renders classic attachments with safe links and leaves spoiler files unmounted", () => {
   const html = renderToStaticMarkup(
     <DiscordUI labels={{ downloadFile: "Télécharger {name}" }}>

@@ -30,6 +30,8 @@ type ChannelViewPropsInput = ComponentHandlers & MessageInteractionHandlers<Mous
   "composerDisabled"?: boolean;
   "autoScroll"?: boolean;
   "showDateSeparators"?: boolean;
+  /** Groups consecutive messages from one author within this many minutes; `0` disables grouping. */
+  "groupWindowMinutes"?: number | undefined;
 };
 export type ChannelViewProps = Omit<ChannelViewPropsInput, "header" | "composer"> & { composer?: false };
 export type ChannelViewSlots = { header?: () => VNodeChild; composer?: () => VNodeChild };
@@ -58,6 +60,7 @@ export const ChannelView = defineRenderer<ChannelViewProps, ChannelViewPropsInpu
   "composerDisabled",
   "autoScroll",
   "showDateSeparators",
+  "groupWindowMinutes",
   "composer",
 ], ["header", "composer"], (input, _display) => {
   return () => {
@@ -106,6 +109,7 @@ const ChannelViewContent = defineRenderer<ChannelViewPropsInput, ChannelViewProp
   "composerDisabled",
   "autoScroll",
   "showDateSeparators",
+  "groupWindowMinutes",
 ], [], (input, display) => {
   const [draftState, setDraft] = state<string>("");
   const { historyRef, updateFollowState } = useMessageScroll(() => (input().channel).id, () => (input().channel).messages.at(-1)?.id, () => (input().autoScroll ?? true));
@@ -113,7 +117,7 @@ const ChannelViewContent = defineRenderer<ChannelViewPropsInput, ChannelViewProp
   const openerRef = shallowRef<HTMLElement | null | null>(null);
   const restoreFocusRef = shallowRef(false);
   function derive(withSlots = false) {
-    const { selectValuesByMessage, onEphemeralDismiss, onButtonClick, onSelectChange, onPremiumClick, onUserClick, onUserContextMenu, onMentionClick, onMentionContextMenu, onMessageContextMenu, channel, activeThreadId, onThreadOpen, onThreadClose, onReactionToggle, height = 560, header, composer, onSend, onThreadSend, commands, onSlashCommand, composerDisabled = false, autoScroll = true, showDateSeparators = true } = input(withSlots);
+    const { selectValuesByMessage, onEphemeralDismiss, onButtonClick, onSelectChange, onPremiumClick, onUserClick, onUserContextMenu, onMentionClick, onMentionContextMenu, onMessageContextMenu, channel, activeThreadId, onThreadOpen, onThreadClose, onReactionToggle, height = 560, header, composer, onSend, onThreadSend, commands, onSlashCommand, composerDisabled = false, autoScroll = true, showDateSeparators = true, groupWindowMinutes } = input(withSlots);
     const { scoped, labels } = display;
     const draft = draftState.value;
     const selection = selectionState.value;
@@ -148,7 +152,7 @@ const ChannelViewContent = defineRenderer<ChannelViewPropsInput, ChannelViewProp
           <div class="dui-channel-main">
             {header ?? <ChannelHeader name={channel.name} topic={channel.topic} />}
             <div class="dui-channel-history" ref={historyRef} role="log" aria-label={labels.messages} aria-live="polite" tabindex={0} onScroll={event => updateFollowState((event.currentTarget as HTMLInputElement & HTMLFormElement & HTMLDivElement))}>
-              <MessageList selectValuesByMessage={selectValuesByMessage} onEphemeralDismiss={onEphemeralDismiss} onButtonClick={onButtonClick} onSelectChange={onSelectChange} onPremiumClick={onPremiumClick} onUserClick={onUserClick} onUserContextMenu={onUserContextMenu} onMentionClick={onMentionClick} onMentionContextMenu={onMentionContextMenu} onMessageContextMenu={onMessageContextMenu} onReactionToggle={onReactionToggle} messages={channel.messages} showDateSeparators={showDateSeparators} onThreadOpen={openThread} activeThreadId={open?.id} availableThreadIds={availableThreads.map(thread => thread.id)} />
+              <MessageList selectValuesByMessage={selectValuesByMessage} onEphemeralDismiss={onEphemeralDismiss} onButtonClick={onButtonClick} onSelectChange={onSelectChange} onPremiumClick={onPremiumClick} onUserClick={onUserClick} onUserContextMenu={onUserContextMenu} onMentionClick={onMentionClick} onMentionContextMenu={onMentionContextMenu} onMessageContextMenu={onMessageContextMenu} onReactionToggle={onReactionToggle} messages={channel.messages} showDateSeparators={showDateSeparators} groupWindowMinutes={groupWindowMinutes} onThreadOpen={openThread} activeThreadId={open?.id} availableThreadIds={availableThreads.map(thread => thread.id)} />
             </div>
             {composer === false
               ? null
@@ -177,6 +181,7 @@ const ChannelViewContent = defineRenderer<ChannelViewPropsInput, ChannelViewProp
                     : undefined}
                   composerDisabled={composerDisabled}
                   autoScroll={autoScroll}
+                  groupWindowMinutes={groupWindowMinutes}
                 />
               )
             : null}
@@ -209,6 +214,7 @@ const ChannelViewContent = defineRenderer<ChannelViewPropsInput, ChannelViewProp
       composerDisabled,
       autoScroll,
       showDateSeparators,
+      groupWindowMinutes,
       scoped,
       labels,
       draft,

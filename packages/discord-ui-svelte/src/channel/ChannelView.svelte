@@ -22,6 +22,8 @@
     composerDisabled?: boolean;
     autoScroll?: boolean;
     showDateSeparators?: boolean;
+    /** Groups consecutive messages from one author within this many minutes; `0` disables grouping. */
+    groupWindowMinutes?: number | undefined;
   };
 </script>
 

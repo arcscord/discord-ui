@@ -1614,7 +1614,7 @@ Shared serializable metadata. edited is boolean; mentioned is a host-supplied vi
 | `timestamp` | Yes | `string` | — | Explicit ISO 8601 instant with a time-zone suffix (Z or offset). |
 | `reactions` | No | `readonly ReactionView[]` | — | Supplied reaction snapshots; counts and current-viewer selection remain host-owned. |
 | `reply` | No | `ReplyView` | — | Supplied original/interaction snapshot or React slot, depending on the owning type. |
-| `edited` | No | `boolean` | — | Shows the translated edit marker when true; no edit timestamp is required. |
+| `edited` | No | `boolean` | — | Shows the translated edit marker when true; Message renders it at the end of the text content, MessageHeader after the timestamp. No edit timestamp is required. |
 | `ephemeral` | No | `boolean` | — | Display-only visibility notice and appearance. Host enforces authorization. |
 | `mentioned` | No | `boolean` | — | Host-supplied highlight for a message mentioning the current viewer. Defaults to false; message text and API conversion do not infer it. Adds a background and left border without an ephemeral notice or dismiss control. Ephemeral appearance takes precedence when both flags are true. |
 
@@ -1679,7 +1679,7 @@ Metadata plus exactly one valid content family and an optional nonrecursive thre
 | `timestamp` | Yes | `string` | — | Explicit ISO 8601 instant with a time-zone suffix (Z or offset). |
 | `reactions` | No | `readonly ReactionView[]` | — | Supplied reaction snapshots; counts and current-viewer selection remain host-owned. |
 | `reply` | No | `ReplyView` | — | Supplied original/interaction snapshot or React slot, depending on the owning type. |
-| `edited` | No | `boolean` | — | Shows the translated edit marker when true; no edit timestamp is required. |
+| `edited` | No | `boolean` | — | Shows the translated edit marker when true; Message renders it at the end of the text content, MessageHeader after the timestamp. No edit timestamp is required. |
 | `ephemeral` | No | `boolean` | — | Display-only visibility notice and appearance. Host enforces authorization. |
 | `mentioned` | No | `boolean` | — | Host-supplied highlight for a message mentioning the current viewer. Defaults to false; message text and API conversion do not infer it. Adds a background and left border without an ephemeral notice or dismiss control. Ephemeral appearance takes precedence when both flags are true. |
 | `body` | Yes | `MarkdownMessageBody \| TextMessageBody` | — | Discriminated text/Markdown or Components V2 content. |
@@ -1699,7 +1699,7 @@ Metadata plus exactly one valid content family and an optional nonrecursive thre
 | `timestamp` | Yes | `string` | — | Explicit ISO 8601 instant with a time-zone suffix (Z or offset). |
 | `reactions` | No | `readonly ReactionView[]` | — | Supplied reaction snapshots; counts and current-viewer selection remain host-owned. |
 | `reply` | No | `ReplyView` | — | Supplied original/interaction snapshot or React slot, depending on the owning type. |
-| `edited` | No | `boolean` | — | Shows the translated edit marker when true; no edit timestamp is required. |
+| `edited` | No | `boolean` | — | Shows the translated edit marker when true; Message renders it at the end of the text content, MessageHeader after the timestamp. No edit timestamp is required. |
 | `ephemeral` | No | `boolean` | — | Display-only visibility notice and appearance. Host enforces authorization. |
 | `mentioned` | No | `boolean` | — | Host-supplied highlight for a message mentioning the current viewer. Defaults to false; message text and API conversion do not infer it. Adds a background and left border without an ephemeral notice or dismiss control. Ephemeral appearance takes precedence when both flags are true. |
 | `body` | Yes | `ComponentsV2Body` | — | Discriminated text/Markdown or Components V2 content. |
@@ -1884,7 +1884,7 @@ A reply inside a thread. It has message metadata and one content family, but for
 | `timestamp` | Yes | `string` | — | Explicit ISO 8601 instant with a time-zone suffix (Z or offset). |
 | `reactions` | No | `readonly ReactionView[]` | — | Supplied reaction snapshots; counts and current-viewer selection remain host-owned. |
 | `reply` | No | `ReplyView` | — | Supplied original/interaction snapshot or React slot, depending on the owning type. |
-| `edited` | No | `boolean` | — | Shows the translated edit marker when true; no edit timestamp is required. |
+| `edited` | No | `boolean` | — | Shows the translated edit marker when true; Message renders it at the end of the text content, MessageHeader after the timestamp. No edit timestamp is required. |
 | `ephemeral` | No | `boolean` | — | Display-only visibility notice and appearance. Host enforces authorization. |
 | `mentioned` | No | `boolean` | — | Host-supplied highlight for a message mentioning the current viewer. Defaults to false; message text and API conversion do not infer it. Adds a background and left border without an ephemeral notice or dismiss control. Ephemeral appearance takes precedence when both flags are true. |
 | `body` | Yes | `MarkdownMessageBody \| TextMessageBody` | — | Discriminated text/Markdown or Components V2 content. |
@@ -1904,7 +1904,7 @@ A reply inside a thread. It has message metadata and one content family, but for
 | `timestamp` | Yes | `string` | — | Explicit ISO 8601 instant with a time-zone suffix (Z or offset). |
 | `reactions` | No | `readonly ReactionView[]` | — | Supplied reaction snapshots; counts and current-viewer selection remain host-owned. |
 | `reply` | No | `ReplyView` | — | Supplied original/interaction snapshot or React slot, depending on the owning type. |
-| `edited` | No | `boolean` | — | Shows the translated edit marker when true; no edit timestamp is required. |
+| `edited` | No | `boolean` | — | Shows the translated edit marker when true; Message renders it at the end of the text content, MessageHeader after the timestamp. No edit timestamp is required. |
 | `ephemeral` | No | `boolean` | — | Display-only visibility notice and appearance. Host enforces authorization. |
 | `mentioned` | No | `boolean` | — | Host-supplied highlight for a message mentioning the current viewer. Defaults to false; message text and API conversion do not infer it. Adds a background and left border without an ephemeral notice or dismiss control. Ephemeral appearance takes precedence when both flags are true. |
 | `body` | Yes | `ComponentsV2Body` | — | Discriminated text/Markdown or Components V2 content. |

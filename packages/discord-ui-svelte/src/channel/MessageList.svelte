@@ -8,6 +8,8 @@
     onEphemeralDismiss?: ((messageId: string) => void) | undefined;
     messages: readonly MessageView[];
     showDateSeparators?: boolean | undefined;
+    /** Groups consecutive messages from one author within this many minutes; `0` disables grouping. */
+    groupWindowMinutes?: number | undefined;
     showThreadPreviews?: boolean | undefined;
     onThreadOpen?: ((id: string) => void) | undefined;
     activeThreadId?: string | undefined;
@@ -16,31 +18,22 @@
 </script>
 
 <script lang="ts">
-  import { parseTimestamp } from "@arcscord/discord-ui-core";
+  import { groupMessages, messageDayKey, parseTimestamp } from "@arcscord/discord-ui-core";
   import { getDisplayOptions } from "../display-context.js";
   import Message from "../message/Message.svelte";
 
-  const { onUserClick, onUserContextMenu, onMentionClick, onMentionContextMenu, onMessageContextMenu, selectValuesByMessage, onEphemeralDismiss, onButtonClick, onSelectChange, onPremiumClick, messages, onReactionToggle, showDateSeparators = true, showThreadPreviews = true, onThreadOpen, activeThreadId, availableThreadIds }: MessageListProps = $props();
+  const { onUserClick, onUserContextMenu, onMentionClick, onMentionContextMenu, onMessageContextMenu, selectValuesByMessage, onEphemeralDismiss, onButtonClick, onSelectChange, onPremiumClick, messages, onReactionToggle, showDateSeparators = true, groupWindowMinutes, showThreadPreviews = true, onThreadOpen, activeThreadId, availableThreadIds }: MessageListProps = $props();
   const display = getDisplayOptions();
   const labels = $derived(display().labels);
   const dates = $derived.by(() => {
     if (!showDateSeparators)
       return [];
-    const keyFormat = new Intl.DateTimeFormat("en-CA", {
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-      timeZone: display().timeZone,
-    });
     const labelFormat = new Intl.DateTimeFormat(display().locale, { dateStyle: "long", timeZone: display().timeZone });
     let previous: string | undefined;
     return messages.map(({ timestamp }) => {
       const date = parseTimestamp(timestamp);
-      const parts = date
-        ? keyFormat.formatToParts(date)
-        : [];
       const key = date
-        ? ["year", "month", "day"].map(type => parts.find(part => part.type === type)?.value).join("-")
+        ? messageDayKey(date, display().timeZone)
         : undefined;
       const separator = date && key !== previous
         ? {
@@ -52,15 +45,16 @@
       return separator;
     });
   });
+  const grouped = $derived(groupMessages(messages, { windowMinutes: groupWindowMinutes, timeZone: display().timeZone }));
 </script>
 
 {#if messages.length}
   <ol class="dui-message-list" aria-label={labels.messages}>
     {#each messages as message, index (message.id)}
       {@const date = dates[index]}
-      <li class="dui-message-list-item">
+      <li class="dui-message-list-item" data-grouped={grouped[index] || undefined}>
         {#if date}<div class="dui-date-separator"><time datetime={date.key}>{date.label}</time></div>{/if}
-        <Message {onUserClick} {onUserContextMenu} {onMentionClick} {onMentionContextMenu} {onMessageContextMenu} {onEphemeralDismiss} {onButtonClick} {onSelectChange} {onPremiumClick} {message}
+        <Message {onUserClick} {onUserContextMenu} {onMentionClick} {onMentionContextMenu} {onMessageContextMenu} {onEphemeralDismiss} {onButtonClick} {onSelectChange} {onPremiumClick} {message} grouped={grouped[index]}
                  selectValues={selectValuesByMessage && Object.hasOwn(selectValuesByMessage, message.id)
                    ? selectValuesByMessage[message.id]
                    : undefined}

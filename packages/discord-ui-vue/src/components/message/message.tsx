@@ -1,4 +1,5 @@
 import type { ComponentHandlers, MessageInteractionHandlers, MessageView, ReactionToggleHandler, SelectValues } from "@arcscord/discord-ui-core";
+import { parseTimestamp } from "@arcscord/discord-ui-core";
 import { defineRenderer } from "../../rendering";
 // Vue rendering adapted from the React adapter; see THIRD_PARTY_NOTICES.
 import { provideMentionInteractions } from "../../utility-context";
@@ -25,6 +26,8 @@ type MessagePropsInput = ComponentHandlers & MessageInteractionHandlers<MouseEve
   onThreadOpen?: ((id: string) => void) | undefined;
   activeThreadId?: string | undefined;
   showThreadPreview?: boolean | undefined;
+  /** Continues the previous message's group: hides the avatar and header. Ignored for replies. */
+  grouped?: boolean | undefined;
 };
 export type MessageProps = MessagePropsInput;
 export type MessageSlots = Record<string, never>;
@@ -44,12 +47,25 @@ export const Message = defineRenderer<MessageProps, MessagePropsInput, MessageSl
   "onThreadOpen",
   "activeThreadId",
   "showThreadPreview",
+  "grouped",
 ], [], (input, display) => {
   provideMentionInteractions(() => input());
   return () => {
-    const { message, selectValues, onEphemeralDismiss, onReactionToggle, onThreadOpen, activeThreadId, showThreadPreview = true, onButtonClick, onSelectChange, onPremiumClick, onUserClick, onUserContextMenu, onMessageContextMenu } = input(true);
-    const { referenceTime: reference, labels } = display;
+    const { message, selectValues, onEphemeralDismiss, onReactionToggle, onThreadOpen, activeThreadId, showThreadPreview = true, grouped: requestedGrouped = false, onButtonClick, onSelectChange, onPremiumClick, onUserClick, onUserContextMenu, onMessageContextMenu } = input(true);
+    const { referenceTime: reference, labels, locale, timeZone } = display;
     const referenceTime = reference ?? message.timestamp;
+    const grouped = requestedGrouped && !message.reply;
+    const edited = message.edited
+      ? <span class="dui-message-edited">{labels.edited}</span>
+      : null;
+    const content = message.body.kind === "markdown"
+      ? <Markdown content={message.body.content} referenceTime={referenceTime} />
+      : message.body.kind === "text"
+        ? <MessageContent content={message.body.content} />
+        : null;
+    const date = grouped
+      ? parseTimestamp(message.timestamp)
+      : undefined;
     return (
       <MessageFrame
         onContextMenu={onMessageContextMenu
@@ -58,12 +74,24 @@ export const Message = defineRenderer<MessageProps, MessagePropsInput, MessageSl
         ephemeral={message.ephemeral === true}
         mentioned={message.mentioned === true}
         hasThread={showThreadPreview && Boolean(message.thread)}
+        grouped={grouped}
         v-slots={{
           reply: () => message.reply
             ? <ReplyPreview onUserClick={onUserClick} onUserContextMenu={onUserContextMenu} reply={message.reply} />
             : undefined,
-          avatar: () => <Avatar tabIndex={-1} onUserClick={onUserClick} onUserContextMenu={onUserContextMenu} author={message.author} />,
-          header: () => <MessageHeader onUserClick={onUserClick} onUserContextMenu={onUserContextMenu} author={message.author} timestamp={message.timestamp} edited={message.edited} />,
+          avatar: () => grouped
+            ? (
+                <>
+                  <span class="dui-sr-only">{message.author.displayName}</span>
+                  {date
+                    ? <time class="dui-message-gutter-time" datetime={date.toISOString()} title={new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short", timeZone }).format(date)}>{new Intl.DateTimeFormat(locale, { timeStyle: "short", timeZone }).format(date)}</time>
+                    : null}
+                </>
+              )
+            : <Avatar tabIndex={-1} onUserClick={onUserClick} onUserContextMenu={onUserContextMenu} author={message.author} />,
+          header: () => grouped
+            ? undefined
+            : <MessageHeader onUserClick={onUserClick} onUserContextMenu={onUserContextMenu} author={message.author} timestamp={message.timestamp} />,
           footer: () => (
             <>
               {showThreadPreview && message.thread
@@ -104,10 +132,20 @@ export const Message = defineRenderer<MessageProps, MessagePropsInput, MessageSl
         }}
       >
         {message.body.kind === "components-v2"
-          ? <MessageComponents messageId={message.id} selectValues={selectValues} components={message.body.components} referenceTime={referenceTime} onButtonClick={onButtonClick} onSelectChange={onSelectChange} onPremiumClick={onPremiumClick} />
-          : message.body.kind === "markdown"
-            ? <Markdown content={message.body.content} referenceTime={referenceTime} />
-            : <MessageContent content={message.body.content} />}
+          ? (
+              <>
+                <MessageComponents messageId={message.id} selectValues={selectValues} components={message.body.components} referenceTime={referenceTime} onButtonClick={onButtonClick} onSelectChange={onSelectChange} onPremiumClick={onPremiumClick} />
+                {edited}
+              </>
+            )
+          : message.edited
+            ? (
+                <div class="dui-message-edited-content">
+                  {content}
+                  {edited}
+                </div>
+              )
+            : content}
         {message.media?.length
           ? <MediaGallery items={message.media} />
           : null}

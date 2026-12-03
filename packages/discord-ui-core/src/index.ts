@@ -14,6 +14,8 @@ export type { ThreadMessageView, ThreadSummaryView, ThreadView } from "./model/t
 export { defineTheme, resolveTheme, themes, themeStyle, themeTokenProperties } from "./themes";
 export type { DiscordTheme, ThemeInput, ThemeName, ThemeOverrides, ThemeStyle, ThemeTokens } from "./themes";
 export { decodeWaveform, formatMediaTime, mediaProgressBackground } from "./utils/media";
+export { defaultMessageGroupWindowMinutes, groupMessages, messageDayKey, shouldGroupMessages } from "./utils/message-grouping";
+export type { GroupableMessage, MessageGroupingOptions } from "./utils/message-grouping";
 export { defaultSelectValues, selectOptions, singleSelectMenu } from "./utils/select-menus";
 export type { ResolvedSelectOption } from "./utils/select-menus";
 export { formatDiscordTimestamp, parseTimestamp } from "./utils/timestamps";
