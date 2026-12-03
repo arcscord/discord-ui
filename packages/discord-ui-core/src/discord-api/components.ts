@@ -1,4 +1,4 @@
-import type { APIActionRowComponent, APIAttachment, APIButtonComponent, APIComponentInContainer, APIComponentInMessageActionRow, APIMessageTopLevelComponent } from "discord-api-types/v10";
+import type { APIActionRowComponent, APIAttachment, APIButtonComponent, APIComponentInContainer, APIComponentInMessageActionRow, APIMessageTopLevelComponent, APISelectMenuComponent } from "discord-api-types/v10";
 import type { ActionRowView, ButtonView, ContainerChild, MessageButtonView, MessageComponent, SelectDefaultValue, SelectMenuView } from "../model/components";
 import type { ChannelEntityView, RoleView, UserView } from "../model/entities";
 import { ButtonStyle, ComponentType, SeparatorSpacingSize } from "discord-api-types/v10";
@@ -74,7 +74,7 @@ function convertButton(button: APIButtonComponent, path: string): MessageButtonV
     : undefined;
 }
 
-function convertSelect(select: Exclude<APIComponentInMessageActionRow, APIButtonComponent>, options: DiscordMessageConversionOptions): SelectMenuView | undefined {
+function convertSelect(select: APISelectMenuComponent, options: DiscordMessageConversionOptions): SelectMenuView | undefined {
   const base = {
     id: select.custom_id,
     ...(select.placeholder !== undefined
@@ -175,7 +175,8 @@ export function convertActionRow(row: APIActionRowComponent<APIComponentInMessag
       if (button)
         buttons.push(button);
     }
-    else {
+    // Preview overflow menus have no display model yet and are skipped.
+    else if (child.type !== ComponentType.OverflowMenu) {
       const select = convertSelect(child, options);
       if (select)
         return { id, kind: "action-row", select };

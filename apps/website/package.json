@@ -12,6 +12,8 @@
   },
   "dependencies": {
     "@arcscord/discord-ui": "workspace:*",
+    "@arcscord/discord-ui-svelte": "workspace:^",
+    "@arcscord/discord-ui-vue": "workspace:^",
     "@docusaurus/core": "3.10.2",
     "@docusaurus/plugin-content-docs": "3.10.2",
     "@docusaurus/preset-classic": "3.10.2",
@@ -22,14 +24,12 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-live": "4.1.8",
-    "sucrase": "3.35.1",
-    "@arcscord/discord-ui-vue": "workspace:^",
-    "@arcscord/discord-ui-svelte": "workspace:^"
+    "sucrase": "3.35.1"
   },
   "devDependencies": {
     "@docusaurus/module-type-aliases": "3.10.2",
     "@docusaurus/tsconfig": "3.10.2",
     "@docusaurus/types": "3.10.2",
-    "svelte": "5.57.3"
+    "svelte": "5.60.0"
   }
 }
