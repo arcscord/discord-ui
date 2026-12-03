@@ -5,7 +5,7 @@ import { join } from "node:path";
 import process from "node:process";
 import { root, run } from "../shared/cli.mts";
 
-const image = "discord-ui-comparison:playwright-1.64.1-amd64";
+const image = "discord-ui-comparison:playwright-1.65.2-amd64";
 const output = join(root, ".local/comparison-docker");
 const args = process.argv.slice(2);
 const mounts: string[] = [];

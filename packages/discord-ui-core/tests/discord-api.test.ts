@@ -415,6 +415,37 @@ describe("discord API message conversion", () => {
     expect(source).toEqual(snapshot);
   });
 
+  it("skips preview overflow menus in action rows", () => {
+    const rows: APIMessageTopLevelComponent[] = [
+      {
+        type: ComponentType.ActionRow,
+        components: [
+          { type: ComponentType.OverflowMenu, groups: [] },
+          {
+            type: ComponentType.Button,
+            style: ButtonStyle.Primary,
+            custom_id: "go",
+            label: "Go",
+          },
+        ],
+      },
+      {
+        type: ComponentType.ActionRow,
+        components: [
+          { type: ComponentType.OverflowMenu, groups: [] },
+        ],
+      },
+    ];
+    expect(fromDiscordMessageComponents(rows)).toMatchObject([
+      {
+        kind: "action-row",
+        buttons: [
+          { id: "go", kind: "button", label: "Go" },
+        ],
+      },
+    ]);
+  });
+
   it("converts string, user, role, mentionable and channel menus with their defaults", () => {
     const rows: APIMessageTopLevelComponent[] = [
       {

@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.4.0
+
+### Added
+
+- Add `ChannelCategoryView` and `ChannelListItemView` sidebar models.
+- Share channel icon paths and resolution through `channelIconPaths`,
+  `resolveChannelIcon`, `getChannelTypeLabel` and the `ChannelIcons` type, with
+  default `labels.channel` and `labels.channelTypes` accessible names.
+- Add message grouping helpers: `groupMessages`, `shouldGroupMessages`,
+  `messageDayKey`, `defaultMessageGroupWindowMinutes` and their option types.
+- Add styles for channel lists, grouped messages and the inline edited marker.
+
+### Changed
+
+- Widen `ChannelType` to `number | string` for application-defined channel types.
+  `isDisplayChannelType` still narrows to supported Discord numeric types.
+- Update `discord-api-types` to the `0.38.62` baseline and `highlight.js` to `11.12.0`.
+
+### Fixed
+
+- Skip preview overflow menus introduced by `discord-api-types` 0.38.62 when
+  converting action rows, instead of treating them as select menus.
+
+### Migration from 0.3.x
+
+- Exhaustive checks over the former `ChannelType` union need a fallback branch.
+- Adapters must be updated together with Core because shared styles changed.
+
 ## 0.3.1
 
 ### Fixed

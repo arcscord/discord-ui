@@ -1,8 +1,8 @@
 # Pin the Linux/amd64 image, including Chromium, Node and installed system fonts.
-FROM mcr.microsoft.com/playwright:v1.64.1-noble@sha256:ee15712262f017b8157421b212b12099146645f44b1bc5c0514cbbe6a229b1d0
+FROM mcr.microsoft.com/playwright:v1.65.2-noble@sha256:3f936b2fe433744e8e63bb238a2659b9eb1fdd201d7aa65e4c43f2a84726f97c
 
 ENV CI=true \
-    COMPARISON_CONTAINER_ENV=playwright-1.64.1-noble-linux-amd64 \
+    COMPARISON_CONTAINER_ENV=playwright-1.65.2-noble-linux-amd64 \
     PLAYWRIGHT_HTML_OUTPUT_DIR=.local/comparison-report
 
 WORKDIR /workspace
@@ -19,7 +19,7 @@ RUN pnpm install --frozen-lockfile --ignore-scripts
 
 COPY . .
 ARG USE_BUILT=false
-RUN node -e 'if (process.versions.node.split(".")[0] !== "26" || require("@playwright/test/package.json").version !== "1.64.1") throw new Error("Update the pinned comparison image to match the workspace toolchain.")' \
+RUN node -e 'if (process.versions.node.split(".")[0] !== "26" || require("@playwright/test/package.json").version !== "1.65.2") throw new Error("Update the pinned comparison image to match the workspace toolchain.")' \
     && if [ "$USE_BUILT" != "true" ]; then pnpm build:comparison; fi \
     && mkdir -p .local
 

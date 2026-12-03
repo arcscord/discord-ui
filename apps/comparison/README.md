@@ -176,7 +176,7 @@ pnpm exec playwright show-report .local/comparison-docker/comparison-report
 ```
 
 Start a Docker-compatible engine first. The command builds the application and
-runs all exploration and differential tests inside Playwright 1.64.1 on Ubuntu
+runs all exploration and differential tests inside Playwright 1.65.2 on Ubuntu
 Noble, pinned by image digest and explicitly using Linux/amd64 on every host.
 The image fixes Chromium, system fonts and Node 26. pnpm is pinned to 12.16.1.
 This aligns local macOS and Linux runs with CI despite host rendering differences.

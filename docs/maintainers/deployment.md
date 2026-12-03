@@ -9,9 +9,11 @@ with `baseUrl: "/"`; do not change it to `/discord-ui/` for this custom domain.
 The `Deploy website` workflow in `.github/workflows/pages.yml` runs after `CI`
 completes successfully on `main`, following a push or a manual run of `CI`.
 Pull requests, other branches and reusable release verification runs do not deploy.
-The Pages job downloads the exact `apps/website/build` artifact exercised by the
-browser tests, using the successful CI run ID. It does not rebuild or execute
-repository code with deployment permissions. The existing reusable CI keeps its
+The upload job downloads the exact `apps/website/build` artifact exercised by the
+browser tests, using the successful CI run ID, and uploads it as the Pages artifact.
+A separate deploy job publishes it, because deploying in the uploading job can race
+the artifact listing API. Neither job rebuilds or executes repository code, and only
+the deploy job holds deployment permissions. The existing reusable CI keeps its
 read-only permissions for npm release verification.
 Deployments use the `github-pages` environment and the built-in `GITHUB_TOKEN`;
 no personal access token, deploy key, `gh-pages` branch or npm publication is needed.

@@ -27,10 +27,10 @@ the matching archive:
 
 ```yaml
 overrides:
-  "@arcscord/discord-ui-core": "file:/tmp/discord-ui/arcscord-discord-ui-core-0.3.0.tgz"
+  "@arcscord/discord-ui-core": "file:/tmp/discord-ui/arcscord-discord-ui-core-0.4.0.tgz"
 ```
 
-Then run `pnpm add /tmp/discord-ui/arcscord-discord-ui-svelte-0.1.0.tgz`.
+Then run `pnpm add /tmp/discord-ui/arcscord-discord-ui-svelte-0.2.0.tgz`.
 
 ## Render a message
 
