@@ -557,7 +557,7 @@ Renders a complete classic or Components V2 snapshot, with optional reply, edits
 
 [Usage guide](/docs/guides/messages) · [Props type](#messageprops)
 
-<CodeBlock language="ts">{"export function Message({ onUserClick, onUserContextMenu, onMentionClick, onMentionContextMenu, onMessageContextMenu, message, selectValues, onEphemeralDismiss, onReactionToggle, onThreadOpen, activeThreadId, showThreadPreview, onButtonClick, onSelectChange, onPremiumClick }: MessageProps): import(\"react\").JSX.Element;"}</CodeBlock>
+<CodeBlock language="ts">{"export function Message({ onUserClick, onUserContextMenu, onMentionClick, onMentionContextMenu, onMessageContextMenu, message, selectValues, onEphemeralDismiss, onReactionToggle, onThreadOpen, activeThreadId, showThreadPreview, grouped: requestedGrouped, onButtonClick, onSelectChange, onPremiumClick }: MessageProps): import(\"react\").JSX.Element;"}</CodeBlock>
 
 ### Props
 
@@ -580,6 +580,7 @@ Optional props without a listed default remain absent; the behavior note describ
 | `onThreadOpen` | No | `((id: string) => void) \| undefined` | — | Called with threadId; open/fetch/update controlled navigation in the host. |
 | `activeThreadId` | No | `string \| undefined` | — | Selected/active thread ID. ChannelView also accepts null to explicitly close; omission allows local navigation there. |
 | `showThreadPreview` | No | `boolean \| undefined` | `true` | Show the message's thread summary when supplied. |
+| `grouped` | No | `boolean \| undefined` | `false` | Render as a continuation of the previous message: the avatar and header are replaced by a short time shown on hover or focus. Ignored when the message has a reply. |
 
 <ReferenceExample id="message" />
 
@@ -593,7 +594,7 @@ Renders a complete classic or Components V2 snapshot, with optional reply, edits
 
 [Usage guide](/docs/guides/messages) · [Component](#message)
 
-<CodeBlock language="ts">{"export type MessageProps = ComponentHandlers & MessageInteractionHandlers & {\n  onReactionToggle?: ReactionToggleHandler | undefined;\n  message: MessageView;\n  selectValues?: SelectValues | undefined;\n  onEphemeralDismiss?: ((messageId: string) => void) | undefined;\n  onThreadOpen?: ((id: string) => void) | undefined;\n  activeThreadId?: string | undefined;\n  showThreadPreview?: boolean | undefined;\n};"}</CodeBlock>
+<CodeBlock language="ts">{"export type MessageProps = ComponentHandlers & MessageInteractionHandlers & {\n  onReactionToggle?: ReactionToggleHandler | undefined;\n  message: MessageView;\n  selectValues?: SelectValues | undefined;\n  onEphemeralDismiss?: ((messageId: string) => void) | undefined;\n  onThreadOpen?: ((id: string) => void) | undefined;\n  activeThreadId?: string | undefined;\n  showThreadPreview?: boolean | undefined;\n  /** Continues the previous message's group: hides the avatar and header. Ignored for replies. */\n  grouped?: boolean | undefined;\n};"}</CodeBlock>
 
 Related types: [ComponentHandlers](/docs/api/callbacks#componenthandlers), [MessageInteractionHandlers](/docs/api/callbacks#messageinteractionhandlers), [ReactionToggleHandler](/docs/api/callbacks#reactiontogglehandler), [MessageView](/docs/api/models#messageview), [SelectValues](/docs/api/callbacks#selectvalues).
 
@@ -635,7 +636,7 @@ Composes explicit avatar, reply, header, body and footer React slots. Its mentio
 
 [Usage guide](/docs/guides/messages) · [Props type](#messageframeprops)
 
-<CodeBlock language="ts">{"export function MessageFrame({ onContextMenu, avatar, reply, header, footer, children, ephemeral, mentioned, hasThread }: MessageFrameProps): import(\"react\").JSX.Element;"}</CodeBlock>
+<CodeBlock language="ts">{"export function MessageFrame({ onContextMenu, avatar, reply, header, footer, children, ephemeral, mentioned, grouped, hasThread }: MessageFrameProps): import(\"react\").JSX.Element;"}</CodeBlock>
 
 ### Props
 
@@ -647,6 +648,7 @@ Optional props without a listed default remain absent; the behavior note describ
 | `hasThread` | No | `boolean` | `false` | Enables the message-frame thread connector layout. |
 | `ephemeral` | No | `boolean` | `false` | Display-only visibility notice and appearance. Host enforces authorization. |
 | `mentioned` | No | `boolean` | `false` | Host-supplied highlight for a message mentioning the current viewer. Defaults to false; message text and API conversion do not infer it. Adds a background and left border without an ephemeral notice or dismiss control. Ephemeral appearance takes precedence when both flags are true. |
+| `grouped` | No | `boolean` | `false` | Render as a continuation of the previous message: the avatar and header are replaced by a short time shown on hover or focus. Ignored when the message has a reply. |
 | `reply` | No | `ReactNode` | — | Supplied original/interaction snapshot or React slot, depending on the owning type. |
 | `avatar` | No | `ReactNode` | — | React avatar slot. |
 | `header` | No | `ReactNode` | — | Custom React header slot; ChannelView otherwise renders ChannelHeader. |
@@ -663,7 +665,7 @@ Composes explicit avatar, reply, header, body and footer React slots. Its mentio
 
 [Usage guide](/docs/guides/messages) · [Component](#messageframe)
 
-<CodeBlock language="ts">{"export type MessageFrameProps = {\n  onContextMenu?: MouseEventHandler<HTMLElement> | undefined;\n  hasThread?: boolean;\n  ephemeral?: boolean;\n  mentioned?: boolean;\n  reply?: ReactNode;\n  avatar?: ReactNode;\n  header?: ReactNode;\n  footer?: ReactNode;\n  children: ReactNode;\n};"}</CodeBlock>
+<CodeBlock language="ts">{"export type MessageFrameProps = {\n  onContextMenu?: MouseEventHandler<HTMLElement> | undefined;\n  hasThread?: boolean;\n  ephemeral?: boolean;\n  mentioned?: boolean;\n  grouped?: boolean;\n  reply?: ReactNode;\n  avatar?: ReactNode;\n  header?: ReactNode;\n  footer?: ReactNode;\n  children: ReactNode;\n};"}</CodeBlock>
 
 ## MessageHeader
 

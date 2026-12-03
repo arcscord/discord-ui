@@ -112,6 +112,14 @@ button.dui-channel-list-item:focus-visible { outline: 2px solid var(--discord-ui
 .dui-channel-history:focus-visible { outline: 2px solid var(--discord-ui-accent); outline-offset: -2px; }
 .dui-message-list { list-style: none; margin: 0; padding: 0; }
 .dui-message-list-item { margin: 0; padding: 0; }
+.dui-message[data-grouped] { padding-top: 1px; padding-bottom: 2px; }
+.dui-message-list-item:has(+ .dui-message-list-item[data-grouped]) > .dui-message { padding-bottom: 2px; }
+.dui-message[data-grouped] > .dui-message-avatar { display: flex; justify-content: flex-end; align-items: flex-start; min-height: 0; }
+.dui-message-gutter-time { color: var(--discord-ui-muted); font-size: 11px; line-height: 1.45rem; white-space: nowrap; opacity: 0; user-select: none; }
+.dui-message[data-grouped]:hover .dui-message-gutter-time,
+.dui-message[data-grouped]:focus-within .dui-message-gutter-time { opacity: 1; }
+.dui-message[data-grouped] .dui-message-body > .dui-message-edited { display: inline-block; margin-top: 2px; }
+@container (max-width: 480px) { .dui-message[data-grouped] { padding-top: 1px; padding-bottom: 2px; } .dui-message-gutter-time { font-size: 10px; } }
 .dui-date-separator { display: flex; align-items: center; gap: 8px; margin: 16px 16px 8px; color: var(--discord-ui-muted); font-size: 12px; font-weight: 600; }
 .dui-date-separator::before, .dui-date-separator::after { content: ""; flex: 1; height: 1px; background: var(--discord-ui-divider); }
 .dui-channel-empty { margin: 24px 16px; color: var(--discord-ui-muted); }

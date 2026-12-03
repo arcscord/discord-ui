@@ -146,6 +146,8 @@ export const propertyNotes: Record<string, string> = {
   showThreadPreview: "Show the message's thread summary when supplied.",
   showThreadPreviews: "Show summaries for list messages.",
   showDateSeparators: "Insert date boundaries using the wrapper time zone.",
+  groupWindowMinutes: "Group consecutive messages from the same author ID sent within this many minutes. Groups also break on a new day in the wrapper time zone, a reply, an ephemeral message or an unreadable timestamp; 0 disables grouping.",
+  grouped: "Render as a continuation of the previous message: the avatar and header are replaced by a short time shown on hover or focus. Ignored when the message has a reply.",
   composer: "Custom channel composer slot; false hides the channel composer. Does not hide a loaded thread's composer.",
   composerDisabled: "Disables the built-in composer(s).",
   autoScroll: "Automatic bottom positioning on conversation/last-ID changes; resize follows while near the bottom.",
@@ -230,5 +232,8 @@ export const defaultOverrides: Record<string, Record<string, string>> = {
     labels: "English defaults (partial merge)",
   },
   MessageFrame: { mentioned: "false" },
+  MessageList: { groupWindowMinutes: "7" },
+  ChannelView: { groupWindowMinutes: "7" },
+  ThreadPanel: { groupWindowMinutes: "7" },
   SelectMenu: { values: "Local menu defaults" },
 };

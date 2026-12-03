@@ -7,7 +7,7 @@
   import { trackMessageScroll } from "./message-scroll.svelte.js";
   import MessageList from "./MessageList.svelte";
 
-  const { onUserClick, onUserContextMenu, onMentionClick, onMentionContextMenu, onMessageContextMenu, selectValuesByMessage, onEphemeralDismiss, onButtonClick, onSelectChange, onPremiumClick, channel, activeThreadId, onThreadOpen, onThreadClose, onReactionToggle, height = 560, header, composer, onSend, onThreadSend, commands, onSlashCommand, composerDisabled = false, autoScroll = true, showDateSeparators = true }: ChannelViewProps = $props();
+  const { onUserClick, onUserContextMenu, onMentionClick, onMentionContextMenu, onMessageContextMenu, selectValuesByMessage, onEphemeralDismiss, onButtonClick, onSelectChange, onPremiumClick, channel, activeThreadId, onThreadOpen, onThreadClose, onReactionToggle, height = 560, header, composer, onSend, onThreadSend, commands, onSlashCommand, composerDisabled = false, autoScroll = true, showDateSeparators = true, groupWindowMinutes }: ChannelViewProps = $props();
   const display = getDisplayOptions();
   let draft = $state("");
   let selected = $state<string>();
@@ -59,7 +59,7 @@
       <!-- svelte-ignore a11y_no_noninteractive_tabindex (Make the scrolling history independently keyboard-scrollable.) -->
       <div class="dui-channel-history" bind:this={history} role="log" aria-label={display().labels.messages} aria-live="polite" tabindex="0" onscroll={scroll}>
         <MessageList {onUserClick} {onUserContextMenu} {onMentionClick} {onMentionContextMenu} {onMessageContextMenu} {selectValuesByMessage} {onEphemeralDismiss} {onButtonClick} {onSelectChange} {onPremiumClick} {onReactionToggle}
-                     messages={channel.messages} {showDateSeparators} onThreadOpen={openThread} activeThreadId={opened?.id}
+                     messages={channel.messages} {showDateSeparators} {groupWindowMinutes} onThreadOpen={openThread} activeThreadId={opened?.id}
                      availableThreadIds={availableThreads.map(thread => thread.id)} />
       </div>
       {#if composer !== false}
@@ -77,7 +77,7 @@
                    parentMessage={channel.messages.find(message => message.id === thread.parentMessageId)}
                    onClose={closeThread} onSend={onThreadSend
                      ? content => onThreadSend?.(thread.id, content)
-                     : undefined} {composerDisabled} {autoScroll} />
+                     : undefined} {composerDisabled} {autoScroll} {groupWindowMinutes} />
     {/if}
   </div>
 </section>

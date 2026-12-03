@@ -8,6 +8,7 @@ export type MessageFrameProps = {
   hasThread?: boolean;
   ephemeral?: boolean;
   mentioned?: boolean;
+  grouped?: boolean;
   reply?: ReactNode;
   avatar?: ReactNode;
   header?: ReactNode;
@@ -15,7 +16,7 @@ export type MessageFrameProps = {
   children: ReactNode;
 };
 
-export function MessageFrame({ onContextMenu, avatar, reply, header, footer, children, ephemeral = false, mentioned = false, hasThread = false }: MessageFrameProps) {
+export function MessageFrame({ onContextMenu, avatar, reply, header, footer, children, ephemeral = false, mentioned = false, grouped = false, hasThread = false }: MessageFrameProps) {
   const { resolvedTheme, scoped, labels } = useDisplayOptions();
   return (
     <article
@@ -30,6 +31,7 @@ export function MessageFrame({ onContextMenu, avatar, reply, header, footer, chi
       className={`${scoped ? "" : "arcscord-discord-ui "}dui-message`}
       data-ephemeral={ephemeral || undefined}
       data-mentioned={mentioned || undefined}
+      data-grouped={grouped || undefined}
       aria-label={mentioned ? labels.mentionedMessage : undefined}
       data-has-thread={hasThread || undefined}
       data-theme={resolvedTheme.name}

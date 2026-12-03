@@ -111,6 +111,7 @@ content props accept typed Svelte snippets.
 | **composerDisabled** | No | `boolean` |
 | **autoScroll** | No | `boolean` |
 | **showDateSeparators** | No | `boolean` |
+| **groupWindowMinutes** | No | `number \| undefined` |
 
 ## Container
 
@@ -221,6 +222,7 @@ content props accept typed Svelte snippets.
 | **onThreadOpen** | No | `((id: string) => void) \| undefined` |
 | **activeThreadId** | No | `string \| undefined` |
 | **showThreadPreview** | No | `boolean \| undefined` |
+| **grouped** | No | `boolean \| undefined` |
 
 ## MessageComponents
 
@@ -248,6 +250,7 @@ content props accept typed Svelte snippets.
 | **hasThread** | No | `boolean` |
 | **ephemeral** | No | `boolean` |
 | **mentioned** | No | `boolean` |
+| **grouped** | No | `boolean` |
 | **reply** | No | `Snippet<[]> \| undefined` |
 | **avatar** | No | `Snippet<[]>` |
 | **header** | No | `Snippet<[]>` |
@@ -281,6 +284,7 @@ content props accept typed Svelte snippets.
 | **onEphemeralDismiss** | No | `((messageId: string) => void) \| undefined` |
 | **messages** | Yes | `readonly MessageView[]` |
 | **showDateSeparators** | No | `boolean \| undefined` |
+| **groupWindowMinutes** | No | `number \| undefined` |
 | **showThreadPreviews** | No | `boolean \| undefined` |
 | **onThreadOpen** | No | `((id: string) => void) \| undefined` |
 | **activeThreadId** | No | `string \| undefined` |
@@ -371,6 +375,7 @@ content props accept typed Svelte snippets.
 | **onSend** | No | `((content: string) => void) \| undefined` |
 | **composerDisabled** | No | `boolean \| undefined` |
 | **autoScroll** | No | `boolean \| undefined` |
+| **groupWindowMinutes** | No | `number \| undefined` |
 
 ## ThreadPreview
 

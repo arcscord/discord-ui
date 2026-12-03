@@ -17,6 +17,8 @@ type ThreadPanelPropsInput = ComponentHandlers & MessageInteractionHandlers<Mous
   onSend?: ((content: string) => void) | undefined;
   composerDisabled?: boolean | undefined;
   autoScroll?: boolean | undefined;
+  /** Groups consecutive messages from one author within this many minutes; `0` disables grouping. */
+  groupWindowMinutes?: number | undefined;
 };
 export type ThreadPanelProps = ThreadPanelPropsInput;
 export type ThreadPanelSlots = Record<string, never>;
@@ -38,6 +40,7 @@ export const ThreadPanel = defineRenderer<ThreadPanelProps, ThreadPanelPropsInpu
   "onSend",
   "composerDisabled",
   "autoScroll",
+  "groupWindowMinutes",
 ], [], (input, _display) => {
   return () => {
     const props = input(true);
@@ -64,12 +67,13 @@ const ThreadPanelContent = defineRenderer<ThreadPanelPropsInput, ThreadPanelProp
   "onSend",
   "composerDisabled",
   "autoScroll",
+  "groupWindowMinutes",
 ], [], (input, display) => {
   const [draftState, setDraft] = state<string>("");
   const closeRef = shallowRef<HTMLButtonElement | null>(null);
   const { historyRef, updateFollowState } = useMessageScroll(() => (input().thread).id, () => (input().thread).messages.at(-1)?.id ?? (input().parentMessage)?.id, () => (input().autoScroll ?? true));
   function derive(withSlots = false) {
-    const { selectValuesByMessage, onEphemeralDismiss, onButtonClick, onSelectChange, onPremiumClick, onUserClick, onUserContextMenu, onMentionClick, onMentionContextMenu, onMessageContextMenu, thread, onReactionToggle, parentMessage, onClose, onSend, composerDisabled = false, autoScroll = true } = input(withSlots);
+    const { selectValuesByMessage, onEphemeralDismiss, onButtonClick, onSelectChange, onPremiumClick, onUserClick, onUserContextMenu, onMentionClick, onMentionContextMenu, onMessageContextMenu, thread, onReactionToggle, parentMessage, onClose, onSend, composerDisabled = false, autoScroll = true, groupWindowMinutes } = input(withSlots);
     const { labels } = display;
     const draft = draftState.value;
     const messages = parentMessage
@@ -97,6 +101,7 @@ const ThreadPanelContent = defineRenderer<ThreadPanelPropsInput, ThreadPanelProp
       onSend,
       composerDisabled,
       autoScroll,
+      groupWindowMinutes,
       labels,
       draft,
       messages,
@@ -112,7 +117,7 @@ const ThreadPanelContent = defineRenderer<ThreadPanelPropsInput, ThreadPanelProp
     })();
   });
   return () => {
-    const { selectValuesByMessage, onEphemeralDismiss, onButtonClick, onSelectChange, onPremiumClick, onUserClick, onUserContextMenu, onMentionClick, onMentionContextMenu, onMessageContextMenu, thread, onReactionToggle, onClose, onSend, composerDisabled, labels, draft, messages, send } = derive(true);
+    const { selectValuesByMessage, onEphemeralDismiss, onButtonClick, onSelectChange, onPremiumClick, onUserClick, onUserContextMenu, onMentionClick, onMentionContextMenu, onMessageContextMenu, thread, onReactionToggle, onClose, onSend, composerDisabled, groupWindowMinutes, labels, draft, messages, send } = derive(true);
     return (
       <aside
         class="dui-thread-panel"
@@ -133,7 +138,7 @@ const ThreadPanelContent = defineRenderer<ThreadPanelPropsInput, ThreadPanelProp
           }}
         />
         <div class="dui-channel-history" role="log" aria-label={`${labels.thread} : ${thread.name}`} aria-live="polite" tabindex={0} ref={historyRef} onScroll={event => updateFollowState((event.currentTarget as HTMLInputElement & HTMLFormElement & HTMLDivElement))}>
-          <MessageList selectValuesByMessage={selectValuesByMessage} onEphemeralDismiss={onEphemeralDismiss} onButtonClick={onButtonClick} onSelectChange={onSelectChange} onPremiumClick={onPremiumClick} onUserClick={onUserClick} onUserContextMenu={onUserContextMenu} onMentionClick={onMentionClick} onMentionContextMenu={onMentionContextMenu} onMessageContextMenu={onMessageContextMenu} onReactionToggle={onReactionToggle} messages={messages} showThreadPreviews={false} />
+          <MessageList selectValuesByMessage={selectValuesByMessage} onEphemeralDismiss={onEphemeralDismiss} onButtonClick={onButtonClick} onSelectChange={onSelectChange} onPremiumClick={onPremiumClick} onUserClick={onUserClick} onUserContextMenu={onUserContextMenu} onMentionClick={onMentionClick} onMentionContextMenu={onMentionContextMenu} onMessageContextMenu={onMessageContextMenu} onReactionToggle={onReactionToggle} messages={messages} showThreadPreviews={false} groupWindowMinutes={groupWindowMinutes} />
         </div>
         <ChannelComposer channelName={thread.name} modelValue={draft} onUpdate:modelValue={setDraft} onSend={onSend ? send : undefined} disabled={composerDisabled} />
       </aside>

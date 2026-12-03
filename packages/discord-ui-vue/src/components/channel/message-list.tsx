@@ -1,6 +1,6 @@
 import type { ComponentHandlers, MessageInteractionHandlers, MessageView, ReactionToggleHandler, SelectValuesByMessage } from "@arcscord/discord-ui-core";
 // Vue rendering adapted from the React adapter; see THIRD_PARTY_NOTICES.
-import { parseTimestamp } from "@arcscord/discord-ui-core";
+import { messageDayKey, parseTimestamp, shouldGroupMessages } from "@arcscord/discord-ui-core";
 import { defineRenderer } from "../../rendering";
 import { Message } from "../message/message";
 
@@ -10,6 +10,8 @@ type MessageListPropsInput = ComponentHandlers & MessageInteractionHandlers<Mous
   onEphemeralDismiss?: ((messageId: string) => void) | undefined;
   messages: readonly MessageView[];
   showDateSeparators?: boolean;
+  /** Groups consecutive messages from one author within this many minutes; `0` disables grouping. */
+  groupWindowMinutes?: number | undefined;
   showThreadPreviews?: boolean | undefined;
   onThreadOpen?: ((id: string) => void) | undefined;
   activeThreadId?: string | undefined;
@@ -31,38 +33,31 @@ export const MessageList = defineRenderer<MessageListProps, MessageListPropsInpu
   "onEphemeralDismiss",
   "messages",
   "showDateSeparators",
+  "groupWindowMinutes",
   "showThreadPreviews",
   "onThreadOpen",
   "activeThreadId",
   "availableThreadIds",
 ], [], (input, display) => {
   return () => {
-    const { selectValuesByMessage, onEphemeralDismiss, onButtonClick, onSelectChange, onPremiumClick, onUserClick, onUserContextMenu, onMentionClick, onMentionContextMenu, onMessageContextMenu, messages, onReactionToggle, showDateSeparators = true, showThreadPreviews = true, onThreadOpen, activeThreadId, availableThreadIds } = input(true);
+    const { selectValuesByMessage, onEphemeralDismiss, onButtonClick, onSelectChange, onPremiumClick, onUserClick, onUserContextMenu, onMentionClick, onMentionContextMenu, onMessageContextMenu, messages, onReactionToggle, showDateSeparators = true, groupWindowMinutes, showThreadPreviews = true, onThreadOpen, activeThreadId, availableThreadIds } = input(true);
     const { locale, timeZone, labels } = display;
-    const keyFormat = new Intl.DateTimeFormat("en-CA", {
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-      timeZone,
-    });
     const labelFormat = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone });
     let previousDate: string | undefined;
     if (!messages.length)
       return <p class="dui-channel-empty">{labels.emptyChannel}</p>;
     return (
       <ol class="dui-message-list" aria-label={labels.messages}>
-        {messages.map((message) => {
+        {messages.map((message, index) => {
           const date = parseTimestamp(message.timestamp);
-          const parts = date
-            ? keyFormat.formatToParts(date)
-            : [];
           const dateKey = date
-            ? ["year", "month", "day"].map(type => parts.find(part => part.type === type)?.value).join("-")
+            ? messageDayKey(date, timeZone)
             : undefined;
+          const grouped = shouldGroupMessages(messages[index - 1], message, { windowMinutes: groupWindowMinutes, timeZone });
           const showDate = showDateSeparators && dateKey !== undefined && dateKey !== previousDate;
           previousDate = dateKey;
           return (
-            <li key={message.id} class="dui-message-list-item">
+            <li key={message.id} class="dui-message-list-item" data-grouped={grouped || undefined}>
               {showDate && date
                 ? <div class="dui-date-separator"><time datetime={dateKey}>{labelFormat.format(date)}</time></div>
                 : null}
@@ -77,6 +72,7 @@ export const MessageList = defineRenderer<MessageListProps, MessageListPropsInpu
                 onMentionContextMenu={onMentionContextMenu}
                 onMessageContextMenu={onMessageContextMenu}
                 message={message}
+                grouped={grouped}
                 selectValues={selectValuesByMessage && Object.hasOwn(selectValuesByMessage, message.id)
                   ? selectValuesByMessage[message.id]
                   : undefined}

@@ -12,6 +12,8 @@
     onSend?: ((content: string) => void) | undefined;
     composerDisabled?: boolean | undefined;
     autoScroll?: boolean | undefined;
+    /** Groups consecutive messages from one author within this many minutes; `0` disables grouping. */
+    groupWindowMinutes?: number | undefined;
   };
 </script>
 

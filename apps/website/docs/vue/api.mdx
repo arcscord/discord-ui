@@ -108,6 +108,7 @@ Events: `channel-click`.
 | `composerDisabled` | No | `boolean` |
 | `autoScroll` | No | `boolean` |
 | `showDateSeparators` | No | `boolean` |
+| `groupWindowMinutes` | No | `number \| undefined` |
 | `composer` | No | `false` |
 
 Slots: `header`, `composer`.
@@ -131,6 +132,7 @@ Events: `user-click`, `user-context-menu`, `mention-click`, `mention-context-men
 | `onEphemeralDismiss` | No | `((messageId: string) => void) \| undefined` |
 | `messages` | Yes | `readonly MessageView[]` |
 | `showDateSeparators` | No | `boolean` |
+| `groupWindowMinutes` | No | `number \| undefined` |
 | `showThreadPreviews` | No | `boolean \| undefined` |
 | `onThreadOpen` | No | `((id: string) => void) \| undefined` |
 | `activeThreadId` | No | `string \| undefined` |
@@ -417,6 +419,7 @@ Events: none.
 | `onThreadOpen` | No | `((id: string) => void) \| undefined` |
 | `activeThreadId` | No | `string \| undefined` |
 | `showThreadPreview` | No | `boolean \| undefined` |
+| `grouped` | No | `boolean \| undefined` |
 
 Slots: none.
 
@@ -440,6 +443,7 @@ Events: none.
 | `hasThread` | No | `boolean` |
 | `ephemeral` | No | `boolean` |
 | `mentioned` | No | `boolean` |
+| `grouped` | No | `boolean` |
 
 Slots: `default`, `avatar`, `reply`, `header`, `footer`.
 
@@ -513,6 +517,7 @@ Events: `user-click`, `user-context-menu`.
 | `onSend` | No | `((content: string) => void) \| undefined` |
 | `composerDisabled` | No | `boolean \| undefined` |
 | `autoScroll` | No | `boolean \| undefined` |
+| `groupWindowMinutes` | No | `number \| undefined` |
 
 Slots: none.
 

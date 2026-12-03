@@ -88,7 +88,7 @@ describe("utility interactions", () => {
       parentMessageId: message.id,
       messages: [message],
     };
-    expect(renderToStaticMarkup(<ThreadPanel thread={thread} parentMessage={message} onUserClick={handler} />).match(/dui-avatar dui-utility-target/gu)).toHaveLength(2);
+    expect(renderToStaticMarkup(<ThreadPanel thread={thread} parentMessage={message} onUserClick={handler} groupWindowMinutes={0} />).match(/dui-avatar dui-utility-target/gu)).toHaveLength(2);
   });
 
   it("keeps linked mentions static and spoiler content independently interactive", () => {
