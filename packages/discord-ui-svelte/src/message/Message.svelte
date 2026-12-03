@@ -55,6 +55,14 @@
   });
 </script>
 
+{#snippet edited()}{#if message.edited}<span class="dui-message-edited">{labels.edited}</span>{/if}{/snippet}
+{#snippet content()}
+  {#if message.body.kind === "markdown"}
+    <Markdown content={message.body.content} {referenceTime} />
+  {:else if message.body.kind === "text"}
+    <MessageContent content={message.body.content} />
+  {/if}
+{/snippet}
 {#snippet replyPreview()}{#if message.reply}<ReplyPreview {onUserClick} {onUserContextMenu} reply={message.reply} />{/if}{/snippet}
 
 <MessageFrame onContextMenu={onMessageContextMenu
@@ -68,7 +76,7 @@
       <Avatar tabIndex={-1} {onUserClick} {onUserContextMenu} author={message.author} />
     {/if}
   {/snippet}
-  {#snippet header()}{#if !grouped}<MessageHeader {onUserClick} {onUserContextMenu} author={message.author} timestamp={message.timestamp} edited={message.edited} />{/if}{/snippet}
+  {#snippet header()}{#if !grouped}<MessageHeader {onUserClick} {onUserContextMenu} author={message.author} timestamp={message.timestamp} />{/if}{/snippet}
   {#snippet footer()}
     {#if showThreadPreview && message.thread}
       <ThreadPreview {onUserClick} {onUserContextMenu} thread={message.thread} onOpen={onThreadOpen} active={activeThreadId === message.thread.id} />
@@ -90,12 +98,12 @@
   {/snippet}
   {#if message.body.kind === "components-v2"}
     <MessageComponents messageId={message.id} {selectValues} components={message.body.components} {referenceTime} {onButtonClick} {onSelectChange} {onPremiumClick} />
-  {:else if message.body.kind === "markdown"}
-    <Markdown content={message.body.content} {referenceTime} />
+    {@render edited()}
+  {:else if message.edited}
+    <div class="dui-message-edited-content">{@render content()}{@render edited()}</div>
   {:else}
-    <MessageContent content={message.body.content} />
+    {@render content()}
   {/if}
-  {#if grouped && message.edited}<span class="dui-message-edited">{labels.edited}</span>{/if}
   {#if message.media?.length}<MediaGallery items={message.media} />{/if}
   {#each message.attachments ?? [] as file (file.id)}
     {#if file.kind === "audio"}<Audio audio={file} />{:else}<File {file} />{/if}

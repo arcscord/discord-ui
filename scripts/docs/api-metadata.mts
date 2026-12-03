@@ -54,7 +54,7 @@ export const propertyNotes: Record<string, string> = {
   name: "Resolved display name, command/argument name or file name as indicated by the owning type.",
   displayName: "Visible user/author name supplied by the host.",
   timestamp: "Explicit ISO 8601 instant with a time-zone suffix (Z or offset).",
-  edited: "Shows the translated edit marker when true; no edit timestamp is required.",
+  edited: "Shows the translated edit marker when true; Message renders it at the end of the text content, MessageHeader after the timestamp. No edit timestamp is required.",
   ephemeral: "Display-only visibility notice and appearance. Host enforces authorization.",
   mentioned: "Host-supplied highlight for a message mentioning the current viewer. Defaults to false; message text and API conversion do not infer it. Adds a background and left border without an ephemeral notice or dismiss control. Ephemeral appearance takes precedence when both flags are true.",
   mentionedBackground: "Theme token for the mentioned message background at rest.",

@@ -55,6 +55,14 @@ export const Message = defineRenderer<MessageProps, MessagePropsInput, MessageSl
     const { referenceTime: reference, labels, locale, timeZone } = display;
     const referenceTime = reference ?? message.timestamp;
     const grouped = requestedGrouped && !message.reply;
+    const edited = message.edited
+      ? <span class="dui-message-edited">{labels.edited}</span>
+      : null;
+    const content = message.body.kind === "markdown"
+      ? <Markdown content={message.body.content} referenceTime={referenceTime} />
+      : message.body.kind === "text"
+        ? <MessageContent content={message.body.content} />
+        : null;
     const date = grouped
       ? parseTimestamp(message.timestamp)
       : undefined;
@@ -83,7 +91,7 @@ export const Message = defineRenderer<MessageProps, MessagePropsInput, MessageSl
             : <Avatar tabIndex={-1} onUserClick={onUserClick} onUserContextMenu={onUserContextMenu} author={message.author} />,
           header: () => grouped
             ? undefined
-            : <MessageHeader onUserClick={onUserClick} onUserContextMenu={onUserContextMenu} author={message.author} timestamp={message.timestamp} edited={message.edited} />,
+            : <MessageHeader onUserClick={onUserClick} onUserContextMenu={onUserContextMenu} author={message.author} timestamp={message.timestamp} />,
           footer: () => (
             <>
               {showThreadPreview && message.thread
@@ -124,13 +132,20 @@ export const Message = defineRenderer<MessageProps, MessagePropsInput, MessageSl
         }}
       >
         {message.body.kind === "components-v2"
-          ? <MessageComponents messageId={message.id} selectValues={selectValues} components={message.body.components} referenceTime={referenceTime} onButtonClick={onButtonClick} onSelectChange={onSelectChange} onPremiumClick={onPremiumClick} />
-          : message.body.kind === "markdown"
-            ? <Markdown content={message.body.content} referenceTime={referenceTime} />
-            : <MessageContent content={message.body.content} />}
-        {grouped && message.edited
-          ? <span class="dui-message-edited">{labels.edited}</span>
-          : null}
+          ? (
+              <>
+                <MessageComponents messageId={message.id} selectValues={selectValues} components={message.body.components} referenceTime={referenceTime} onButtonClick={onButtonClick} onSelectChange={onSelectChange} onPremiumClick={onPremiumClick} />
+                {edited}
+              </>
+            )
+          : message.edited
+            ? (
+                <div class="dui-message-edited-content">
+                  {content}
+                  {edited}
+                </div>
+              )
+            : content}
         {message.media?.length
           ? <MediaGallery items={message.media} />
           : null}

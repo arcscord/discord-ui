@@ -118,7 +118,6 @@ button.dui-channel-list-item:focus-visible { outline: 2px solid var(--discord-ui
 .dui-message-gutter-time { color: var(--discord-ui-muted); font-size: 11px; line-height: 1.45rem; white-space: nowrap; opacity: 0; user-select: none; }
 .dui-message[data-grouped]:hover .dui-message-gutter-time,
 .dui-message[data-grouped]:focus-within .dui-message-gutter-time { opacity: 1; }
-.dui-message[data-grouped] .dui-message-body > .dui-message-edited { display: inline-block; margin-top: 2px; }
 @container (max-width: 480px) { .dui-message[data-grouped] { padding-top: 1px; padding-bottom: 2px; } .dui-message-gutter-time { font-size: 10px; } }
 .dui-date-separator { display: flex; align-items: center; gap: 8px; margin: 16px 16px 8px; color: var(--discord-ui-muted); font-size: 12px; font-weight: 600; }
 .dui-date-separator::before, .dui-date-separator::after { content: ""; flex: 1; height: 1px; background: var(--discord-ui-divider); }
@@ -254,6 +253,10 @@ button.dui-component-button:disabled { cursor: not-allowed; opacity: .5; }
 .dui-reply-preview .dui-author { flex-shrink: 0; max-width: 35%; overflow: hidden; }
 .dui-reply-content { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dui-message-edited { color: var(--discord-ui-muted); font-size: 11px; }
+.dui-message-edited-content > .dui-markdown,
+.dui-message-edited-content > .dui-message-text { display: inline; }
+.dui-message-edited-content > .dui-message-edited { margin-left: 4px; white-space: nowrap; }
+.dui-message-body > .dui-message-edited { display: block; margin-top: 4px; }
 .dui-file-details a, .dui-file-details > span { overflow-wrap: anywhere; }
 
 /* Slash command suggestions and the selected command's arguments. */

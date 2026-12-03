@@ -16,7 +16,7 @@ it("groups consecutive messages from one author within seven minutes by default"
   expect(continuation).not.toContain("dui-avatar");
   expect(continuation).toContain("<span class=\"dui-sr-only\">Ada</span>");
   expect(continuation).toMatch(/<time class="dui-message-gutter-time" dateTime="2026-11-01T10:03:00.000Z" title="[^"]+">10:03 AM<\/time>/u);
-  expect(continuation).toContain("dui-message-edited");
+  expect(continuation).toMatch(/<div class="dui-message-edited-content"><div class="dui-message-text">Same author, three minutes later<\/div><span class="dui-message-edited">\(edited\)<\/span><\/div>/u);
 });
 
 it("supports custom windows and disabling grouping", () => {
