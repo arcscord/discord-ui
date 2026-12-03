@@ -2,7 +2,7 @@ import type { MessageMetadata } from "../model/message";
 import { parseTimestamp } from "./timestamps";
 
 /** Discord groups consecutive messages from one author sent within seven minutes. */
-export const DEFAULT_MESSAGE_GROUP_WINDOW_MINUTES = 7;
+export const defaultMessageGroupWindowMinutes = 7;
 
 export type GroupableMessage = Pick<MessageMetadata, "author" | "timestamp" | "reply" | "ephemeral">;
 
@@ -36,7 +36,7 @@ export function messageDayKey(date: Date, timeZone: string): string {
  * same day, within the window, no reply on `current` and neither ephemeral.
  */
 export function shouldGroupMessages(previous: GroupableMessage | undefined, current: GroupableMessage, options: MessageGroupingOptions): boolean {
-  const windowMinutes = options.windowMinutes ?? DEFAULT_MESSAGE_GROUP_WINDOW_MINUTES;
+  const windowMinutes = options.windowMinutes ?? defaultMessageGroupWindowMinutes;
   if (!previous || !(windowMinutes > 0) || !Number.isFinite(windowMinutes))
     return false;
   if (previous.author.id !== current.author.id || current.reply || previous.ephemeral || current.ephemeral)

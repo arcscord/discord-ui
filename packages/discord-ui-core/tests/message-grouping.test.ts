@@ -1,6 +1,6 @@
 import type { GroupableMessage } from "../src/index";
 import { describe, expect, it } from "vitest";
-import { DEFAULT_MESSAGE_GROUP_WINDOW_MINUTES, groupMessages, messageDayKey, shouldGroupMessages } from "../src/index";
+import { defaultMessageGroupWindowMinutes, groupMessages, messageDayKey, shouldGroupMessages } from "../src/index";
 
 const author = { id: "author-1", displayName: "Example" };
 const utc = { timeZone: "UTC" };
@@ -11,7 +11,7 @@ function at(timestamp: string, extra: Partial<GroupableMessage> = {}): Groupable
 
 describe("shouldGroupMessages", () => {
   it("defaults to a seven-minute window", () => {
-    expect(DEFAULT_MESSAGE_GROUP_WINDOW_MINUTES).toBe(7);
+    expect(defaultMessageGroupWindowMinutes).toBe(7);
     expect(shouldGroupMessages(at("2026-11-01T10:00:00Z"), at("2026-11-01T10:07:00Z"), utc)).toBe(true);
     expect(shouldGroupMessages(at("2026-11-01T10:00:00Z"), at("2026-11-01T10:07:01Z"), utc)).toBe(false);
   });
