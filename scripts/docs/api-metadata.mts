@@ -30,6 +30,7 @@ export const componentNotes: Record<string, string> = {
   OverflowMenu: "A compact button opening a grouped action menu. Actions close the menu and report their ID; link items navigate to an allowed HTTP(S) URL without a callback. Arrow keys, Home and End move focus; Escape and outside presses close it.",
   Collapsible: "Joins CollapsibleItem sections in one bordered block. Sections open independently; it adds no accordion behavior.",
   CollapsibleItem: "A disclosure with a one-line label, optional two-line description and locally toggled content. expanded is only the initial state and no interaction is reported, matching Discord. Collapsed content stays mounted but hidden.",
+  Modal: "Renders a modal view as a form. onSubmit returns values keyed by field ID after native validation; required fields and selection limits block submission with an inline message. It does not trap focus or add a backdrop: the host owns the dialog.",
   SelectMenu: "A five-variant select over a complete resolved snapshot. Omit values for local defaults; pass [] to control an empty selection. Defaults do not overwrite existing local state. New ID/kind resets local state. Unavailable/duplicate values are removed from the effective selection and maximum limits apply; entity menus search locally.",
   Spoiler: "Locally toggles reveal/hide. Hidden text remains mounted but inert; hidden media content is not mounted. The reveal state is not authorization. inline=false uses a block placeholder.",
   Reactions: "Shows positive safe-integer counts. With onToggle, buttons report the reaction ID and aria-pressed follows supplied me; without it the row is read-only. The application owns counts, selected state and persistence.",
@@ -43,6 +44,15 @@ export const componentNotes: Record<string, string> = {
 };
 
 export const propertyNotes: Record<string, string> = {
+  onSubmit: "Called with the field values and modal ID when the form passes native validation.",
+  modal: "Resolved modal view; another ID remounts the form.",
+  submit: "Submit button label.",
+  cancel: "Cancel button label.",
+  closeModal: "Accessible label of the modal close button.",
+  minLength: "Minimum text length, validated by the browser.",
+  maxLength: "Maximum text length, enforced by the browser.",
+  accept: "File types passed to the native file input.",
+  component: "The field rendered under the label.",
   file: "Resolved file display metadata; HTTP(S) links are separate from the image media policy.",
   users: "User mention lookup map keyed by string ID.",
   channels: "Channel mention lookup map keyed by string ID.",
@@ -134,7 +144,7 @@ export const propertyNotes: Record<string, string> = {
   onThreadClose: "Close intent with no arguments; host updates controlled navigation.",
   onThreadSend: "Called with (threadId, content); host appends the reply and updates summary metadata.",
   onOpen: "Called with threadId; does not fetch a conversation.",
-  onClose: "Close intent with no arguments; host hides the panel.",
+  onClose: "Close intent; the host hides the surface. Modal passes its ID, panels pass nothing.",
   onSend: "Called with content; host persists/appends data and handles any request.",
   onSlashCommand: "Called with a SlashCommandInvocation containing the command and argument record.",
   onValueChange: "Next controlled composer draft string.",

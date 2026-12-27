@@ -2,9 +2,9 @@
   import type { ComponentInteractionContext } from "@arcscord/discord-ui-svelte";
   import type { ComparisonConfig } from "../../../../../fixtures/comparison/scenarios";
   import type { NativeEvent, Snapshot } from "../protocol";
-  import { ChannelHeader, ChannelList, ChannelView, DiscordUI, Message, MessageList, SelectMenu } from "@arcscord/discord-ui-svelte";
+  import { ChannelHeader, ChannelList, ChannelView, DiscordUI, Message, MessageList, Modal, SelectMenu } from "@arcscord/discord-ui-svelte";
   import { HighlightedCode } from "@arcscord/discord-ui-svelte/highlight";
-  import { appendMessage, channelListCategories, channelListMenu, classicExtras, classicMessage, commands, comparisonChannelIconPaths, createLocalState, displayOptions, interactionMessage, scenarioMessage, scenarioMessages, standaloneUtilityMessage, utilityMessages } from "../../../../../fixtures/comparison/scenarios";
+  import { appendMessage, channelListCategories, channelListMenu, classicExtras, classicMessage, commands, comparisonChannelIconPaths, comparisonModal, createLocalState, displayOptions, interactionMessage, scenarioMessage, scenarioMessages, standaloneUtilityMessage, utilityMessages } from "../../../../../fixtures/comparison/scenarios";
   import { snapshot, utilityEvent } from "../protocol";
   import "@arcscord/discord-ui-svelte/styles.css";
 
@@ -38,6 +38,14 @@
     event({
       name: "select-change",
       args: [id, values, context],
+    }, snapshot(localState));
+  }
+  let modalStep = $state(0);
+  function changeModal(step: number, mode: string): void {
+    modalStep = step;
+    event({
+      name: "host-update",
+      args: [mode],
     }, snapshot(localState));
   }
   function react(messageId: string, reactionId: string): void {
@@ -150,7 +158,16 @@
   : undefined} renderCode={config.scenario === "markdown"
   ? highlighted
   : undefined}>
-  {#if config.scenario === "channel-list"}
+  {#if config.scenario === "modals"}
+    <button type="button" onclick={() => changeModal(1, "modal-update")}>Update modal</button><button type="button" onclick={() => changeModal(2, "modal-next")}>Next modal</button>
+    <Modal modal={comparisonModal(modalStep)} onSubmit={(values, id) => event({
+      name: "modal-submit",
+      args: [values, id],
+    }, snapshot(localState))} onClose={id => event({
+      name: "modal-close",
+      args: [id],
+    }, snapshot(localState))} />
+  {:else if config.scenario === "channel-list"}
     <div class="channel-list-controls">
       <button type="button" onclick={toggleChannelNavigation}>Toggle navigation</button>
       <button type="button" onclick={toggleChannelIcons}>Toggle custom icons</button>

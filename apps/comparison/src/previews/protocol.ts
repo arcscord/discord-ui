@@ -20,6 +20,8 @@ export const eventNames = [
   "mention-context-menu",
   "message-context-menu",
   "channel-click",
+  "modal-submit",
+  "modal-close",
 ] as const;
 export type NativeEvent = { name: typeof eventNames[number]; args: unknown[] };
 export type Snapshot = Pick<LocalState, "waves" | "reacted" | "selectValues" | "activeThreadId" | "channelList"> & { messageCount: number; replyCount: number };

@@ -124,7 +124,7 @@ const thumbnailSizes = {
   [ThumbnailSize.Small]: "small",
 } satisfies Record<ThumbnailSize, ThumbnailSizeView>;
 
-function convertSelect(select: APISelectMenuComponent, options: DiscordMessageConversionOptions): SelectMenuView | undefined {
+export function convertSelect(select: APISelectMenuComponent, options: DiscordMessageConversionOptions): SelectMenuView | undefined {
   const base = {
     id: select.custom_id,
     ...(select.placeholder !== undefined

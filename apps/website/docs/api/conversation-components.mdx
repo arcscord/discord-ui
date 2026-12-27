@@ -271,7 +271,7 @@ Optional props without a listed default remain absent; the behavior note describ
 | `onReactionToggle` | No | `ReactionToggleHandler \| undefined` | — | Called with (messageId, reactionId); host updates the relevant snapshot. |
 | `onEphemeralDismiss` | No | `((messageId: string) => void) \| undefined` | — | Called with messageId; host removes/hides the message and manages focus. |
 | `parentMessage` | No | `MessageView \| undefined` | — | Optional starter snapshot prepended to standalone replies; exclude it from thread.messages. |
-| `onClose` | No | `(() => void) \| undefined` | — | Close intent with no arguments; host hides the panel. |
+| `onClose` | No | `(() => void) \| undefined` | — | Close intent; the host hides the surface. Modal passes its ID, panels pass nothing. |
 | `onSend` | No | `((content: string) => void) \| undefined` | — | Called with content; host persists/appends data and handles any request. |
 | `composerDisabled` | No | `boolean \| undefined` | `false` | Disables the built-in composer(s). |
 | `autoScroll` | No | `boolean \| undefined` | `true` | Automatic bottom positioning on conversation/last-ID changes; resize follows while near the bottom. |

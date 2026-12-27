@@ -428,6 +428,20 @@ export const componentExamples: ComponentExample[] = ([
 }`,
   },
   {
+    id: "modal",
+    title: "Modal",
+    family: "Components V2",
+    description: "A modal form with labels, text inputs, radio groups and checkboxes.",
+    code: `function ModalExample() {
+  const [sent, setSent] = useState("");
+  return <><Modal modal={{ id: "feedback", title: "Feedback", components: [
+    { id: "a", kind: "label", label: "Your message", component: { id: "message", kind: "text-input", style: "paragraph", required: true } },
+    { id: "b", kind: "label", label: "What you expect", component: { id: "replies", kind: "radio-group", options: [{ value: "open", label: "Advice", default: true }, { value: "closed", label: "No reply" }] } },
+    { id: "c", kind: "label", label: "Notify me", description: "You get a direct message.", component: { id: "notify", kind: "checkbox" } },
+  ] }} onSubmit={values => setSent(JSON.stringify(values))} /><p role="status">{sent}</p></>;
+}`,
+  },
+  {
     id: "overflow-menu",
     title: "OverflowMenu",
     family: "Components V2",

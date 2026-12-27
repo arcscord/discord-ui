@@ -28,6 +28,8 @@ export type { LinkButtonProps } from "./components-v2/LinkButton.svelte";
 export { default as LinkButton } from "./components-v2/LinkButton.svelte";
 export type { MessageComponentsProps } from "./components-v2/MessageComponents.svelte";
 export { default as MessageComponents } from "./components-v2/MessageComponents.svelte";
+export type { ModalProps } from "./components-v2/Modal.svelte";
+export { default as Modal } from "./components-v2/Modal.svelte";
 export type { OverflowMenuProps } from "./components-v2/OverflowMenu.svelte";
 export { default as OverflowMenu } from "./components-v2/OverflowMenu.svelte";
 export type { SectionProps } from "./components-v2/Section.svelte";

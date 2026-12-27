@@ -1,4 +1,4 @@
-import type { ChannelCategoryView, ChannelSelectMenuView, ChannelViewModel, MessageEntities, MessageView, SelectValues, ThemeName, ThreadMessageView, UILabels } from "@arcscord/discord-ui-core";
+import type { ChannelCategoryView, ChannelSelectMenuView, ChannelViewModel, MessageEntities, MessageView, ModalView, SelectValues, ThemeName, ThreadMessageView, UILabels } from "@arcscord/discord-ui-core";
 import { defineTheme } from "@arcscord/discord-ui-core";
 
 export const referenceTime = "2026-11-01T10:25:00Z";
@@ -690,6 +690,142 @@ export function utilityMessages(updated = false): MessageView[] {
   ];
 }
 
+/** A fresh object on every call: a host re-render must not reset what was typed. */
+export function comparisonModal(step: number): ModalView {
+  if (step === 2) {
+    return {
+      id: "follow-up",
+      title: "Follow-up",
+      components: [
+        {
+          id: "topic",
+          kind: "label",
+          label: "Topic",
+          component: {
+            id: "constructor",
+            kind: "string-select",
+            required: true,
+            placeholder: "Choose topic",
+            options: [
+              { value: "maps", label: "Maps" },
+            ],
+          },
+        },
+      ],
+    };
+  }
+  return {
+    id: "report",
+    title: step ? "Trail report (updated)" : "Trail report",
+    components: [
+      { id: "intro", kind: "text-display", content: "Tell us about the **trail**." },
+      {
+        id: "notes",
+        kind: "label",
+        label: "Notes",
+        component: {
+          id: "notes",
+          kind: "text-input",
+          style: "paragraph",
+          required: true,
+        },
+      },
+      {
+        id: "point",
+        kind: "label",
+        label: "Meeting point",
+        description: "Where you started.",
+        component: { id: "point", kind: "text-input", value: "North gate" },
+      },
+      {
+        id: "replies",
+        kind: "label",
+        label: "Replies",
+        component: {
+          id: "replies",
+          kind: "radio-group",
+          required: true,
+          options: [
+            { value: "open", label: "Advice" },
+            { value: "closed", label: "No reply" },
+          ],
+        },
+      },
+      {
+        id: "gear",
+        kind: "label",
+        label: "Gear",
+        component: {
+          id: "gear",
+          kind: "checkbox-group",
+          required: true,
+          maxValues: 1,
+          options: [
+            { value: "boots", label: "Boots" },
+            { value: "lamp", label: "Lamp" },
+          ],
+        },
+      },
+      {
+        id: "notify",
+        kind: "label",
+        label: "Notify me",
+        component: { id: "notify", kind: "checkbox" },
+      },
+      {
+        id: "proof",
+        kind: "label",
+        label: "Photo",
+        component: {
+          id: "proof",
+          kind: "file-upload",
+          accept: ["image/*"],
+        },
+      },
+      {
+        id: "topic",
+        kind: "label",
+        label: "Topic",
+        component: {
+          id: "constructor",
+          kind: "string-select",
+          required: true,
+          placeholder: "Choose topic",
+          options: [
+            { value: "maps", label: "Maps" },
+            { value: "gear", label: "Gear advice" },
+          ],
+        },
+      },
+      {
+        id: "pace",
+        kind: "label",
+        label: "Pace",
+        component: {
+          id: "toString",
+          kind: "string-select",
+          required: false,
+          placeholder: "Choose pace",
+          options: [
+            { value: "easy", label: "Easy" },
+          ],
+        },
+      },
+      {
+        id: "locked",
+        kind: "label",
+        label: "Locked",
+        component: {
+          id: "locked",
+          kind: "text-input",
+          value: "fixed",
+          disabled: true,
+        },
+      },
+    ],
+  };
+}
+
 export const scenarios = [
   {
     id: "channel-list",
@@ -762,6 +898,12 @@ export const scenarios = [
     title: "Menus and collapsibles",
     description: "Overflow menu, collapsible sections and thumbnail sizes.",
     checkpoints: ["Open the menu, move with arrows and choose Edit.", "Toggle both sections."],
+  },
+  {
+    id: "modals",
+    title: "Modals",
+    description: "Form fields, validation and host re-renders.",
+    checkpoints: ["Submit with empty required fields, then complete and submit.", "Update and replace the modal."],
   },
   {
     id: "selection-ownership",

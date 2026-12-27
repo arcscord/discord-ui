@@ -311,6 +311,15 @@ content props accept typed Svelte snippets.
 | --- | --- | --- |
 | **timestamp** | Yes | `string` |
 
+## Modal
+
+| Prop | Required | Type |
+| --- | --- | --- |
+| **onSubmit** | No | `((values: ModalValues, modalId: string) => void) \| undefined` |
+| **onClose** | No | `((modalId: string) => void) \| undefined` |
+| **modal** | Yes | `ModalView` |
+| **referenceTime** | No | `string \| undefined` |
+
 ## OverflowMenu
 
 | Prop | Required | Type |

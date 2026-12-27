@@ -544,6 +544,87 @@ async function menusCollapsibles(runner: Runner): Promise<void> {
     await expect(document.getByText("north gate")).toBeVisible();
   });
 }
+async function modals(runner: Runner): Promise<void> {
+  const events: NativeEvent[] = [];
+  const alerts = (document: FrameLocator) => document.getByRole("alert");
+  const submit = (document: FrameLocator) => document.getByRole("button", { name: "Submit", exact: true }).click();
+  await runner.checkpoint("initial", initial, [], async (document) => {
+    await expect(document.getByRole("textbox", { name: "Notes", exact: true })).toHaveValue("");
+    await expect(document.getByRole("textbox", { name: "Meeting point", exact: true })).toHaveValue("North gate");
+    await expect(document.getByRole("textbox", { name: "Meeting point", exact: true })).toHaveAccessibleDescription("Where you started.");
+    // Submitting here would capture the browser's own validation bubble.
+    await expect(document.getByRole("textbox", { name: "Notes", exact: true })).toHaveAttribute("required", "");
+  });
+  await runner.checkpoint("required-errors", initial, [], async (document) => {
+    await document.getByRole("textbox", { name: "Notes", exact: true }).fill("Muddy");
+    await document.getByRole("radio", { name: "Advice", exact: true }).check();
+    await submit(document);
+    await expect(alerts(document)).toHaveText(["This field is required", "This field is required"]);
+  });
+  await runner.checkpoint("limit-error", initial, [], async (document) => {
+    await document.getByRole("checkbox", { name: "Boots", exact: true }).check();
+    await document.getByRole("checkbox", { name: "Lamp", exact: true }).check();
+    await document.getByRole("combobox", { name: "Choose topic", exact: true }).click();
+    await document.getByRole("option", { name: "Maps", exact: true }).click();
+    await submit(document);
+    await expect(alerts(document)).toHaveText(["Check the number of selected items"]);
+  });
+  events.push({
+    name: "host-update",
+    args: ["modal-update"],
+  });
+  await runner.checkpoint("updated", initial, [...events], async (document) => {
+    await document.getByRole("checkbox", { name: "Lamp", exact: true }).uncheck();
+    const pace = document.getByRole("combobox", { name: "Choose pace", exact: true });
+    for (let toggle = 0; toggle < 2; toggle++) {
+      await pace.click();
+      await document.getByRole("option", { name: "Easy", exact: true }).click();
+    }
+    await expect(pace).toContainText("Choose pace");
+    await document.getByRole("button", { name: "Update modal", exact: true }).click();
+    await expect(document.getByRole("heading", { name: "Trail report (updated)", exact: true })).toBeVisible();
+    await expect(document.getByRole("textbox", { name: "Notes", exact: true })).toHaveValue("Muddy");
+    await expect(document.getByRole("checkbox", { name: "Boots", exact: true })).toBeChecked();
+  });
+  events.push({
+    name: "modal-submit",
+    args: [
+      {
+        notes: ["Muddy"],
+        point: ["North gate"],
+        replies: ["open"],
+        gear: ["boots"],
+        notify: [],
+        proof: [],
+        constructor: ["maps"],
+        toString: [],
+        locked: [],
+      },
+      "report",
+    ],
+  });
+  await runner.checkpoint("submitted", initial, [...events], async (document) => {
+    await submit(document);
+    await expect(alerts(document)).toHaveCount(0);
+  });
+  events.push({
+    name: "host-update",
+    args: ["modal-next"],
+  });
+  await runner.checkpoint("next-modal-empty", initial, [...events], async (document) => {
+    await document.getByRole("button", { name: "Next modal", exact: true }).click();
+    await expect(document.getByRole("combobox", { name: "Choose topic", exact: true })).toContainText("Choose topic");
+    await submit(document);
+    await expect(alerts(document)).toHaveText(["This field is required"]);
+  });
+  events.push({
+    name: "modal-close",
+    args: ["follow-up"],
+  });
+  await runner.checkpoint("closed", initial, [...events], async (document) => {
+    await document.getByRole("button", { name: "Close", exact: true }).click();
+  });
+}
 async function selects(runner: Runner): Promise<void> {
   const events: NativeEvent[] = [];
   const values: Record<string, string[]> = { topics: [] };
@@ -841,6 +922,7 @@ const journeys = {
   spoilers,
   buttons,
   selects,
+  modals,
   "menus-collapsibles": menusCollapsibles,
   "selection-ownership": ownership,
   reactions,

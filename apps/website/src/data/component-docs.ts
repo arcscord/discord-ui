@@ -32,6 +32,7 @@ export const componentDocs = {
   Collapsible: ["interactive-components", "components-v2"],
   CollapsibleItem: ["interactive-components", "components-v2"],
   SelectMenu: ["interactive-components", "interactions"],
+  Modal: ["interactive-components", "components-v2"],
   Spoiler: ["interactive-components", "markdown"],
   Reactions: ["interactive-components", "reactions"],
   ChannelView: ["conversation-components", "channels"],

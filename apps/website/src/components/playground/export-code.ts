@@ -32,6 +32,7 @@ const packageImports = {
   MessageList: true,
   MessageTimestamp: true,
   OverflowMenu: true,
+  Modal: true,
   Reactions: true,
   ReplyPreview: true,
   Section: true,

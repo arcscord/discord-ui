@@ -16,6 +16,7 @@ local simulation coverage; it is not Nuxt or live Discord certification.
 | Collapsible | Collapsible | CollapsibleProps, CollapsibleSlots, CollapsibleEmits | Shared SSR / docs component coverage; interaction scenarios in vue.spec.ts |
 | CollapsibleItem | CollapsibleItem | CollapsibleItemProps, CollapsibleItemSlots, CollapsibleItemEmits | Shared SSR / docs component coverage; interaction scenarios in vue.spec.ts |
 | MessageComponents | MessageComponents | MessageComponentsProps, MessageComponentsSlots, MessageComponentsEmits | Shared SSR / docs component coverage; interaction scenarios in vue.spec.ts |
+| Modal | Modal | ModalProps, ModalSlots, ModalEmits | Shared SSR / docs component coverage; interaction scenarios in vue.spec.ts |
 | OverflowMenu | OverflowMenu | OverflowMenuProps, OverflowMenuSlots, OverflowMenuEmits | Shared SSR / docs component coverage; interaction scenarios in vue.spec.ts |
 | ActionRow | ActionRow | ActionRowProps, ActionRowSlots, ActionRowEmits | Shared SSR / docs component coverage; interaction scenarios in vue.spec.ts |
 | Button | Button | ButtonProps, ButtonSlots, ButtonEmits | Shared SSR / docs component coverage; interaction scenarios in vue.spec.ts |

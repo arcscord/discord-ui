@@ -246,3 +246,4 @@ export function fromDiscordMessage(message: DiscordMessageInput, options: Discor
     view.components = components;
   return view;
 }
+export { fromDiscordModal } from "./discord-api/modal";

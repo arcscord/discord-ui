@@ -179,6 +179,19 @@ Slots: none.
 
 Events: `button-click`, `select-change`, `premium-click`.
 
+## Modal
+
+| Prop / event listener | Required | Type |
+| --- | --- | --- |
+| `onSubmit` | No | `((values: ModalValues, modalId: string) => void) \| undefined` |
+| `onClose` | No | `((modalId: string) => void) \| undefined` |
+| `modal` | Yes | `ModalView` |
+| `referenceTime` | No | `string \| undefined` |
+
+Slots: none.
+
+Events: `submit`, `close`.
+
 ## OverflowMenu
 
 | Prop / event listener | Required | Type |

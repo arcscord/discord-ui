@@ -14,6 +14,13 @@ A Components V2 body is a serializable layout tree. Render it through `Message`
 for author metadata and message-scoped callbacks, or use `MessageComponents` for
 just the tree.
 
+## Modals
+
+`fromDiscordModal` (from `@arcscord/discord-ui-core/discord-api`) turns a modal
+payload into the view rendered by `Modal`, whose `onSubmit` returns the values
+keyed by custom ID. Empty required fields and selections outside their limits block
+submission; disabled fields submit no value. Color pickers are not displayed.
+
 ## API reference
 
 [DiscordUI](/docs/api/display-components#discordui), [Message](/docs/api/display-components#message).

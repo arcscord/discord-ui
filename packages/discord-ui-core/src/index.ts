@@ -8,6 +8,7 @@ export type { ActionRowView, ButtonView, ChannelSelectMenuView, ChannelSelectOpt
 export type { AudioView, EmbedView, EntityView, MarkdownMessageBody, MediaView, MessageEntities, MessageMediaView, StickerView, VideoView } from "./model/content";
 export type { ChannelEntityView, ChannelType, RoleView, UserView } from "./model/entities";
 export type { AuthorTag, AvatarFallback, InteractionReplyView, MessageAuthor, MessageContentView, MessageMetadata, MessageReplyView, MessageView, ReplyView, TextMessageBody } from "./model/message";
+export type { CheckboxGroupView, CheckboxView, ChoiceOptionView, FileUploadView, LabelView, ModalFieldView, ModalHandlers, ModalSelectView, ModalValues, ModalView, RadioGroupView, TextInputView } from "./model/modal";
 export type { ReactionToggleHandler, ReactionView } from "./model/reaction";
 export type { SlashCommand, SlashCommandArgument, SlashCommandHandler, SlashCommandInvocation } from "./model/slash-command";
 export type { ThreadMessageView, ThreadSummaryView, ThreadView } from "./model/thread";
@@ -16,6 +17,8 @@ export type { DiscordTheme, ThemeInput, ThemeName, ThemeOverrides, ThemeStyle, T
 export { decodeWaveform, formatMediaTime, mediaProgressBackground } from "./utils/media";
 export { defaultMessageGroupWindowMinutes, groupMessages, messageDayKey, shouldGroupMessages } from "./utils/message-grouping";
 export type { GroupableMessage, MessageGroupingOptions } from "./utils/message-grouping";
+export { collectModalValues, invalidModalFields, modalSelectMenu } from "./utils/modal";
+export type { ModalFieldError } from "./utils/modal";
 export { anchorPopover, nextMenuIndex } from "./utils/popover";
 export { defaultSelectValues, selectOptions, singleSelectMenu } from "./utils/select-menus";
 export type { ResolvedSelectOption } from "./utils/select-menus";

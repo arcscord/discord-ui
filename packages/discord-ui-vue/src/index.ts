@@ -18,6 +18,8 @@ export { CollapsibleItem } from "./components/components-v2/collapsible";
 export type { CollapsibleItemEmits, CollapsibleItemProps, CollapsibleItemSlots } from "./components/components-v2/collapsible";
 export { MessageComponents } from "./components/components-v2/message-components";
 export type { MessageComponentsEmits, MessageComponentsProps, MessageComponentsSlots } from "./components/components-v2/message-components";
+export { Modal } from "./components/components-v2/modal";
+export type { ModalEmits, ModalProps, ModalSlots } from "./components/components-v2/modal";
 export { OverflowMenu } from "./components/components-v2/overflow-menu";
 export type { OverflowMenuEmits, OverflowMenuProps, OverflowMenuSlots } from "./components/components-v2/overflow-menu";
 export { Container } from "./components/components-v2/primitives";
@@ -84,3 +86,4 @@ export type { MentionInteractionHandlers, MessageInteractionHandlers, UserIntera
 
 export * from "@arcscord/discord-ui-core";
 export type { MentionTarget } from "@arcscord/discord-ui-core";
+export type { CheckboxGroupView, CheckboxView, ChoiceOptionView, FileUploadView, LabelView, ModalFieldView, ModalHandlers, ModalSelectView, ModalValues, ModalView, RadioGroupView, TextInputView } from "@arcscord/discord-ui-core";

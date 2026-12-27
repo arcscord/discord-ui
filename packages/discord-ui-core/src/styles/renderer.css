@@ -709,3 +709,101 @@ display: inline-block;
 .dui-container:has(.dui-media-gallery) {
 width: min(100%, 560px);
 }
+
+.dui-modal small {
+	display: block;
+	color: var(--discord-ui-muted);
+	font-weight: 400;
+}
+
+.dui-modal {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	box-sizing: border-box;
+	width: min(100%, 490px);
+	padding: 24px;
+	border: 1px solid var(--discord-ui-border);
+	border-radius: 12px;
+	background: var(--discord-ui-background);
+	color: var(--discord-ui-text);
+}
+
+.dui-modal-header,
+.dui-modal-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.dui-modal-header h2 {
+	margin: 0;
+	color: var(--discord-ui-strong);
+	font-size: 1.25em;
+}
+
+.dui-modal-close {
+	border: 0;
+	background: none;
+	color: var(--discord-ui-muted);
+	font-size: 1.5em;
+	cursor: pointer;
+}
+
+.dui-modal-footer > * {
+	flex: 1;
+	justify-content: center;
+}
+
+.dui-modal-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.dui-modal-label {
+	padding: 0;
+	color: var(--discord-ui-strong);
+	font-weight: 600;
+}
+
+.dui-modal-required,
+.dui-modal-error {
+	color: var(--discord-ui-danger);
+}
+
+.dui-modal-input {
+	box-sizing: border-box;
+	width: 100%;
+	padding: 10px;
+	border: 1px solid var(--discord-ui-border);
+	border-radius: 8px;
+	background: var(--discord-ui-select-background);
+	color: inherit;
+	font: inherit;
+}
+
+textarea.dui-modal-input {
+	min-height: 100px;
+	resize: vertical;
+}
+
+.dui-modal-choice {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 4px 0;
+	cursor: pointer;
+}
+
+.dui-modal-choice input {
+	width: 20px;
+	height: 20px;
+	margin: 0;
+	accent-color: var(--discord-ui-accent);
+}

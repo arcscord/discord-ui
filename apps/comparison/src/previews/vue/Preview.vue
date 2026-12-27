@@ -2,10 +2,10 @@
 import type { ComponentInteractionContext, MessageInteractionHandlers } from "@arcscord/discord-ui-vue";
 import type { ComparisonConfig } from "../../../../../fixtures/comparison/scenarios";
 import type { NativeEvent, Snapshot } from "../protocol";
-import { ChannelHeader, ChannelList, ChannelView, DiscordUI, Message, MessageList, SelectMenu } from "@arcscord/discord-ui-vue";
+import { ChannelHeader, ChannelList, ChannelView, DiscordUI, Message, MessageList, Modal, SelectMenu } from "@arcscord/discord-ui-vue";
 import { renderHighlightedCode } from "@arcscord/discord-ui-vue/highlight";
 import { computed, defineComponent, h, ref, watchEffect } from "vue";
-import { appendMessage, channelListCategories, channelListMenu, classicExtras, classicMessage, commands, comparisonChannelIconPaths, createLocalState, displayOptions, interactionMessage, scenarioMessage, scenarioMessages, standaloneUtilityMessage, utilityMessages } from "../../../../../fixtures/comparison/scenarios";
+import { appendMessage, channelListCategories, channelListMenu, classicExtras, classicMessage, commands, comparisonChannelIconPaths, comparisonModal, createLocalState, displayOptions, interactionMessage, scenarioMessage, scenarioMessages, standaloneUtilityMessage, utilityMessages } from "../../../../../fixtures/comparison/scenarios";
 import { snapshot, utilityEvent } from "../protocol";
 import "@arcscord/discord-ui-vue/styles.css";
 
@@ -114,6 +114,14 @@ function select(id: string, values: string[], context: ComponentInteractionConte
     args: [id, values, context],
   }, snapshot(state.value));
 }
+const modalStep = ref(0);
+function changeModal(step: number, mode: string): void {
+  modalStep.value = step;
+  props.event({
+    name: "host-update",
+    args: [mode],
+  }, snapshot(state.value));
+}
 function react(messageId: string, reactionId: string): void {
   state.value.reacted = !state.value.reacted;
   props.event({
@@ -184,7 +192,16 @@ function send(content: string, threadId?: string): void {
 
 <template>
   <DiscordUI v-bind="displayOptions(config, origin)" :icons="config.scenario === 'channel-list' && state.channelList?.customIcons ? channelIcons : undefined" :render-code="config.scenario === 'markdown' ? renderHighlightedCode : undefined">
-    <template v-if="config.scenario === 'channel-list'">
+    <template v-if="config.scenario === 'modals'">
+      <button type="button" @click="changeModal(1, 'modal-update')">
+        Update modal
+      </button>
+      <button type="button" @click="changeModal(2, 'modal-next')">
+        Next modal
+      </button>
+      <Modal :modal="comparisonModal(modalStep)" @submit="(values, id) => event({ name: 'modal-submit', args: [values, id] }, snapshot(state))" @close="id => event({ name: 'modal-close', args: [id] }, snapshot(state))" />
+    </template>
+    <template v-else-if="config.scenario === 'channel-list'">
       <div class="channel-list-controls">
         <button type="button" @click="toggleChannelNavigation">
           Toggle navigation

@@ -2210,4 +2210,480 @@ Related types: [ThreadMessageView](/docs/api/models#threadmessageview).
 
 [Usage guide and runnable example](/docs/guides/threads)
 
+## CheckboxGroupView
+
+<CodeBlock language="ts">{"import type { CheckboxGroupView } from \"@arcscord/discord-ui\";"}</CodeBlock>
+
+Multiple choice; minimum and maximum block submission.
+
+<CodeBlock language="ts">{"type CheckboxGroupView = {\n  id: string;\n  kind: \"checkbox-group\";\n  options: readonly ChoiceOptionView[];\n  minValues?: number;\n  maxValues?: number;\n  required?: boolean;\n  disabled?: boolean;\n};"}</CodeBlock>
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `kind` | Yes | `"checkbox-group"` | — | Discriminator selecting this model variant. |
+| `options` | Yes | `readonly ChoiceOptionView[]` | — | String-menu choices with value/label; not accepted by entity menus. |
+| `minValues` | No | `number` | — | Minimum user-removal limit, bounded to 0–effective maximum; does not invent missing selections. |
+| `maxValues` | No | `number` | — | Effective selection maximum, bounded to 1–25; default is 1. |
+| `required` | No | `boolean` | — | Whether an argument must contain a nonblank value before local invocation. |
+| `disabled` | No | `boolean` | — | Prevents the rendered control from accepting activation or changes. |
+
+### Valid example
+
+<CodeBlock language="ts">{"import type * as API from \"@arcscord/discord-ui\";\n\nconst author: API.MessageAuthor = { id: \"sam\", displayName: \"Sam\" };\nconst timestamp = \"2026-11-01T10:24:00Z\";\nconst message: API.MessageView = { id: \"message\", author, timestamp, body: { kind: \"text\", content: \"Hello\" } };\n\nconst example1: API.CheckboxGroupView = { id: \"topics\", kind: \"checkbox-group\", options: [{ value: \"news\", label: \"News\" }] };"}</CodeBlock>
+
+Related types: [ChoiceOptionView](/docs/api/models#choiceoptionview).
+
+[Usage guide and runnable example](/docs/guides/messages)
+
+## CheckboxView
+
+<CodeBlock language="ts">{"import type { CheckboxView } from \"@arcscord/discord-ui\";"}</CodeBlock>
+
+Single yes or no box.
+
+<CodeBlock language="ts">{"type CheckboxView = {\n  id: string;\n  kind: \"checkbox\";\n  default?: boolean;\n  disabled?: boolean;\n};"}</CodeBlock>
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `kind` | Yes | `"checkbox"` | — | Discriminator selecting this model variant. |
+| `default` | No | `boolean` | — | Initial local selection for a string option; later changes do not replace user state. |
+| `disabled` | No | `boolean` | — | Prevents the rendered control from accepting activation or changes. |
+
+### Valid example
+
+<CodeBlock language="ts">{"import type * as API from \"@arcscord/discord-ui\";\n\nconst author: API.MessageAuthor = { id: \"sam\", displayName: \"Sam\" };\nconst timestamp = \"2026-11-01T10:24:00Z\";\nconst message: API.MessageView = { id: \"message\", author, timestamp, body: { kind: \"text\", content: \"Hello\" } };\n\nconst example1: API.CheckboxView = { id: \"notify\", kind: \"checkbox\" };"}</CodeBlock>
+
+[Usage guide and runnable example](/docs/guides/messages)
+
+## ChoiceOptionView
+
+<CodeBlock language="ts">{"import type { ChoiceOptionView } from \"@arcscord/discord-ui\";"}</CodeBlock>
+
+An option of a radio or checkbox group.
+
+<CodeBlock language="ts">{"type ChoiceOptionView = {\n  value: string;\n  label: string;\n  description?: string;\n  default?: boolean;\n};"}</CodeBlock>
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `value` | Yes | `string` | — | Controlled draft or option value, as indicated by the type. |
+| `label` | Yes | `string` | — | Visible control/choice text; supply a meaningful accessible name. |
+| `description` | No | `string` | — | Command, option, menu action or section descriptive text, or Markdown in EmbedView. |
+| `default` | No | `boolean` | — | Initial local selection for a string option; later changes do not replace user state. |
+
+### Valid example
+
+<CodeBlock language="ts">{"import type * as API from \"@arcscord/discord-ui\";\n\nconst author: API.MessageAuthor = { id: \"sam\", displayName: \"Sam\" };\nconst timestamp = \"2026-11-01T10:24:00Z\";\nconst message: API.MessageView = { id: \"message\", author, timestamp, body: { kind: \"text\", content: \"Hello\" } };\n\nconst example1: API.ChoiceOptionView = { value: \"open\", label: \"Advice\", default: true };"}</CodeBlock>
+
+[Usage guide and runnable example](/docs/guides/messages)
+
+## FileUploadView
+
+<CodeBlock language="ts">{"import type { FileUploadView } from \"@arcscord/discord-ui\";"}</CodeBlock>
+
+Native file input; no upload happens, only names are returned.
+
+<CodeBlock language="ts">{"type FileUploadView = {\n  id: string;\n  kind: \"file-upload\";\n  accept?: readonly string[];\n  minValues?: number;\n  maxValues?: number;\n  required?: boolean;\n  disabled?: boolean;\n};"}</CodeBlock>
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `kind` | Yes | `"file-upload"` | — | Discriminator selecting this model variant. |
+| `accept` | No | `readonly string[]` | — | File types passed to the native file input. |
+| `minValues` | No | `number` | — | Minimum user-removal limit, bounded to 0–effective maximum; does not invent missing selections. |
+| `maxValues` | No | `number` | — | Effective selection maximum, bounded to 1–25; default is 1. |
+| `required` | No | `boolean` | — | Whether an argument must contain a nonblank value before local invocation. |
+| `disabled` | No | `boolean` | — | Prevents the rendered control from accepting activation or changes. |
+
+### Valid example
+
+<CodeBlock language="ts">{"import type * as API from \"@arcscord/discord-ui\";\n\nconst author: API.MessageAuthor = { id: \"sam\", displayName: \"Sam\" };\nconst timestamp = \"2026-11-01T10:24:00Z\";\nconst message: API.MessageView = { id: \"message\", author, timestamp, body: { kind: \"text\", content: \"Hello\" } };\n\nconst example1: API.FileUploadView = { id: \"proof\", kind: \"file-upload\", maxValues: 3 };"}</CodeBlock>
+
+[Usage guide and runnable example](/docs/guides/media)
+
+## LabelView
+
+<CodeBlock language="ts">{"import type { LabelView } from \"@arcscord/discord-ui\";"}</CodeBlock>
+
+Title and optional description around one modal field.
+
+<CodeBlock language="ts">{"type LabelView = {\n  id: string;\n  kind: \"label\";\n  label: string;\n  description?: string;\n  component: ModalFieldView;\n};"}</CodeBlock>
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `kind` | Yes | `"label"` | — | Discriminator selecting this model variant. |
+| `label` | Yes | `string` | — | Visible control/choice text; supply a meaningful accessible name. |
+| `description` | No | `string` | — | Command, option, menu action or section descriptive text, or Markdown in EmbedView. |
+| `component` | Yes | `ModalFieldView` | — | The field rendered under the label. |
+
+### Valid example
+
+<CodeBlock language="ts">{"import type * as API from \"@arcscord/discord-ui\";\n\nconst author: API.MessageAuthor = { id: \"sam\", displayName: \"Sam\" };\nconst timestamp = \"2026-11-01T10:24:00Z\";\nconst message: API.MessageView = { id: \"message\", author, timestamp, body: { kind: \"text\", content: \"Hello\" } };\n\nconst example1: API.LabelView = { id: \"label\", kind: \"label\", label: \"Notify me\", component: { id: \"notify\", kind: \"checkbox\" } };"}</CodeBlock>
+
+Related types: [ModalFieldView](/docs/api/models#modalfieldview).
+
+[Usage guide and runnable example](/docs/guides/messages)
+
+## ModalFieldView
+
+<CodeBlock language="ts">{"import type { ModalFieldView } from \"@arcscord/discord-ui\";"}</CodeBlock>
+
+Any field a label can hold.
+
+<CodeBlock language="ts">{"type ModalFieldView = TextInputView | RadioGroupView | CheckboxGroupView | CheckboxView | FileUploadView | ModalSelectView;"}</CodeBlock>
+
+#### Variant 1
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `kind` | Yes | `"checkbox-group"` | — | Discriminator selecting this model variant. |
+| `options` | Yes | `readonly ChoiceOptionView[]` | — | String-menu choices with value/label; not accepted by entity menus. |
+| `minValues` | No | `number` | — | Minimum user-removal limit, bounded to 0–effective maximum; does not invent missing selections. |
+| `maxValues` | No | `number` | — | Effective selection maximum, bounded to 1–25; default is 1. |
+| `required` | No | `boolean` | — | Whether an argument must contain a nonblank value before local invocation. |
+| `disabled` | No | `boolean` | — | Prevents the rendered control from accepting activation or changes. |
+
+#### Variant 2
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `kind` | Yes | `"checkbox"` | — | Discriminator selecting this model variant. |
+| `default` | No | `boolean` | — | Initial local selection for a string option; later changes do not replace user state. |
+| `disabled` | No | `boolean` | — | Prevents the rendered control from accepting activation or changes. |
+
+#### Variant 3
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `kind` | Yes | `"file-upload"` | — | Discriminator selecting this model variant. |
+| `accept` | No | `readonly string[]` | — | File types passed to the native file input. |
+| `minValues` | No | `number` | — | Minimum user-removal limit, bounded to 0–effective maximum; does not invent missing selections. |
+| `maxValues` | No | `number` | — | Effective selection maximum, bounded to 1–25; default is 1. |
+| `required` | No | `boolean` | — | Whether an argument must contain a nonblank value before local invocation. |
+| `disabled` | No | `boolean` | — | Prevents the rendered control from accepting activation or changes. |
+
+#### Variant 4
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `kind` | Yes | `"text-input"` | — | Discriminator selecting this model variant. |
+| `style` | No | `"short" \| "paragraph"` | — | Button visual variant; premium is appearance, not a billing integration. |
+| `placeholder` | No | `string` | — | Select prompt or concealed-media React placeholder as specified by the type. |
+| `value` | No | `string` | — | Controlled draft or option value, as indicated by the type. |
+| `required` | No | `boolean` | — | Whether an argument must contain a nonblank value before local invocation. |
+| `minLength` | No | `number` | — | Minimum text length, validated by the browser. |
+| `maxLength` | No | `number` | — | Maximum text length, enforced by the browser. |
+| `disabled` | No | `boolean` | — | Prevents the rendered control from accepting activation or changes. |
+
+#### Variant 5
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `kind` | Yes | `"radio-group"` | — | Discriminator selecting this model variant. |
+| `options` | Yes | `readonly ChoiceOptionView[]` | — | String-menu choices with value/label; not accepted by entity menus. |
+| `required` | No | `boolean` | — | Whether an argument must contain a nonblank value before local invocation. |
+| `disabled` | No | `boolean` | — | Prevents the rendered control from accepting activation or changes. |
+
+#### Variant 6
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `placeholder` | No | `string` | — | Select prompt or concealed-media React placeholder as specified by the type. |
+| `minValues` | No | `number` | — | Minimum user-removal limit, bounded to 0–effective maximum; does not invent missing selections. |
+| `maxValues` | No | `number` | — | Effective selection maximum, bounded to 1–25; default is 1. |
+| `disabled` | No | `boolean` | — | Prevents the rendered control from accepting activation or changes. |
+| `kind` | Yes | `"string-select"` | — | Discriminator selecting this model variant. |
+| `options` | Yes | `readonly StringSelectOptionView[]` | — | String-menu choices with value/label; not accepted by entity menus. |
+| `entities` | Forbidden | `never` | — | Resolved lookup maps or resolved menu entities, as specified by the owning model. No network lookup. |
+| `defaultValues` | Forbidden | `never` | — | Initial local entity IDs with matching user/role/channel type; not accepted by string menus. |
+| `channelTypes` | Forbidden | `never` | — | Filters supplied channel entities by their supplied channel type. |
+| `required` | No | `boolean` | — | Whether an argument must contain a nonblank value before local invocation. |
+
+#### Variant 7
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `placeholder` | No | `string` | — | Select prompt or concealed-media React placeholder as specified by the type. |
+| `minValues` | No | `number` | — | Minimum user-removal limit, bounded to 0–effective maximum; does not invent missing selections. |
+| `maxValues` | No | `number` | — | Effective selection maximum, bounded to 1–25; default is 1. |
+| `disabled` | No | `boolean` | — | Prevents the rendered control from accepting activation or changes. |
+| `kind` | Yes | `"user-select"` | — | Discriminator selecting this model variant. |
+| `entities` | Yes | `readonly UserSelectOptionView[]` | — | Resolved lookup maps or resolved menu entities, as specified by the owning model. No network lookup. |
+| `defaultValues` | No | `readonly SelectDefaultValue<"user">[]` | — | Initial local entity IDs with matching user/role/channel type; not accepted by string menus. |
+| `options` | Forbidden | `never` | — | String-menu choices with value/label; not accepted by entity menus. |
+| `channelTypes` | Forbidden | `never` | — | Filters supplied channel entities by their supplied channel type. |
+| `required` | No | `boolean` | — | Whether an argument must contain a nonblank value before local invocation. |
+
+#### Variant 8
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `placeholder` | No | `string` | — | Select prompt or concealed-media React placeholder as specified by the type. |
+| `minValues` | No | `number` | — | Minimum user-removal limit, bounded to 0–effective maximum; does not invent missing selections. |
+| `maxValues` | No | `number` | — | Effective selection maximum, bounded to 1–25; default is 1. |
+| `disabled` | No | `boolean` | — | Prevents the rendered control from accepting activation or changes. |
+| `kind` | Yes | `"role-select"` | — | Discriminator selecting this model variant. |
+| `entities` | Yes | `readonly RoleSelectOptionView[]` | — | Resolved lookup maps or resolved menu entities, as specified by the owning model. No network lookup. |
+| `defaultValues` | No | `readonly SelectDefaultValue<"role">[]` | — | Initial local entity IDs with matching user/role/channel type; not accepted by string menus. |
+| `options` | Forbidden | `never` | — | String-menu choices with value/label; not accepted by entity menus. |
+| `channelTypes` | Forbidden | `never` | — | Filters supplied channel entities by their supplied channel type. |
+| `required` | No | `boolean` | — | Whether an argument must contain a nonblank value before local invocation. |
+
+#### Variant 9
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `placeholder` | No | `string` | — | Select prompt or concealed-media React placeholder as specified by the type. |
+| `minValues` | No | `number` | — | Minimum user-removal limit, bounded to 0–effective maximum; does not invent missing selections. |
+| `maxValues` | No | `number` | — | Effective selection maximum, bounded to 1–25; default is 1. |
+| `disabled` | No | `boolean` | — | Prevents the rendered control from accepting activation or changes. |
+| `kind` | Yes | `"mentionable-select"` | — | Discriminator selecting this model variant. |
+| `entities` | Yes | `readonly (UserSelectOptionView \| RoleSelectOptionView)[]` | — | Resolved lookup maps or resolved menu entities, as specified by the owning model. No network lookup. |
+| `defaultValues` | No | `readonly SelectDefaultValue<"user" \| "role">[]` | — | Initial local entity IDs with matching user/role/channel type; not accepted by string menus. |
+| `options` | Forbidden | `never` | — | String-menu choices with value/label; not accepted by entity menus. |
+| `channelTypes` | Forbidden | `never` | — | Filters supplied channel entities by their supplied channel type. |
+| `required` | No | `boolean` | — | Whether an argument must contain a nonblank value before local invocation. |
+
+#### Variant 10
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `placeholder` | No | `string` | — | Select prompt or concealed-media React placeholder as specified by the type. |
+| `minValues` | No | `number` | — | Minimum user-removal limit, bounded to 0–effective maximum; does not invent missing selections. |
+| `maxValues` | No | `number` | — | Effective selection maximum, bounded to 1–25; default is 1. |
+| `disabled` | No | `boolean` | — | Prevents the rendered control from accepting activation or changes. |
+| `kind` | Yes | `"channel-select"` | — | Discriminator selecting this model variant. |
+| `entities` | Yes | `readonly ChannelSelectOptionView[]` | — | Resolved lookup maps or resolved menu entities, as specified by the owning model. No network lookup. |
+| `defaultValues` | No | `readonly SelectDefaultValue<"channel">[]` | — | Initial local entity IDs with matching user/role/channel type; not accepted by string menus. |
+| `channelTypes` | No | `readonly ChannelType[]` | — | Filters supplied channel entities by their supplied channel type. |
+| `options` | Forbidden | `never` | — | String-menu choices with value/label; not accepted by entity menus. |
+| `required` | No | `boolean` | — | Whether an argument must contain a nonblank value before local invocation. |
+
+### Valid example
+
+<CodeBlock language="ts">{"import type * as API from \"@arcscord/discord-ui\";\n\nconst author: API.MessageAuthor = { id: \"sam\", displayName: \"Sam\" };\nconst timestamp = \"2026-11-01T10:24:00Z\";\nconst message: API.MessageView = { id: \"message\", author, timestamp, body: { kind: \"text\", content: \"Hello\" } };\n\nconst example1: API.ModalFieldView = { id: \"notify\", kind: \"checkbox\" };"}</CodeBlock>
+
+Related types: [TextInputView](/docs/api/models#textinputview), [RadioGroupView](/docs/api/models#radiogroupview), [CheckboxGroupView](/docs/api/models#checkboxgroupview), [CheckboxView](/docs/api/models#checkboxview), [FileUploadView](/docs/api/models#fileuploadview), [ModalSelectView](/docs/api/models#modalselectview).
+
+[Usage guide and runnable example](/docs/guides/messages)
+
+## ModalHandlers
+
+<CodeBlock language="ts">{"import type { ModalHandlers } from \"@arcscord/discord-ui\";"}</CodeBlock>
+
+Host callbacks of a modal.
+
+<CodeBlock language="ts">{"type ModalHandlers = {\n  onSubmit?: ((values: ModalValues, modalId: string) => void) | undefined;\n  onClose?: ((modalId: string) => void) | undefined;\n};"}</CodeBlock>
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `onSubmit` | No | `((values: ModalValues, modalId: string) => void) \| undefined` | — | Called with the field values and modal ID when the form passes native validation. |
+| `onClose` | No | `((modalId: string) => void) \| undefined` | — | Close intent; the host hides the surface. Modal passes its ID, panels pass nothing. |
+
+### Valid example
+
+<CodeBlock language="ts">{"import type * as API from \"@arcscord/discord-ui\";\n\nconst author: API.MessageAuthor = { id: \"sam\", displayName: \"Sam\" };\nconst timestamp = \"2026-11-01T10:24:00Z\";\nconst message: API.MessageView = { id: \"message\", author, timestamp, body: { kind: \"text\", content: \"Hello\" } };\n\nconst example1: API.ModalHandlers = { onSubmit: (values, modalId) => { console.log(modalId, values); } };"}</CodeBlock>
+
+Related types: [ModalValues](/docs/api/models#modalvalues).
+
+[Usage guide and runnable example](/docs/guides/interactions)
+
+## ModalSelectView
+
+<CodeBlock language="ts">{"import type { ModalSelectView } from \"@arcscord/discord-ui\";"}</CodeBlock>
+
+A select menu used as a modal field.
+
+<CodeBlock language="ts">{"type ModalSelectView = SelectMenuView & {\n  required?: boolean;\n};"}</CodeBlock>
+
+#### Variant 1
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `placeholder` | No | `string` | — | Select prompt or concealed-media React placeholder as specified by the type. |
+| `minValues` | No | `number` | — | Minimum user-removal limit, bounded to 0–effective maximum; does not invent missing selections. |
+| `maxValues` | No | `number` | — | Effective selection maximum, bounded to 1–25; default is 1. |
+| `disabled` | No | `boolean` | — | Prevents the rendered control from accepting activation or changes. |
+| `kind` | Yes | `"string-select"` | — | Discriminator selecting this model variant. |
+| `options` | Yes | `readonly StringSelectOptionView[]` | — | String-menu choices with value/label; not accepted by entity menus. |
+| `entities` | Forbidden | `never` | — | Resolved lookup maps or resolved menu entities, as specified by the owning model. No network lookup. |
+| `defaultValues` | Forbidden | `never` | — | Initial local entity IDs with matching user/role/channel type; not accepted by string menus. |
+| `channelTypes` | Forbidden | `never` | — | Filters supplied channel entities by their supplied channel type. |
+| `required` | No | `boolean` | — | Whether an argument must contain a nonblank value before local invocation. |
+
+#### Variant 2
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `placeholder` | No | `string` | — | Select prompt or concealed-media React placeholder as specified by the type. |
+| `minValues` | No | `number` | — | Minimum user-removal limit, bounded to 0–effective maximum; does not invent missing selections. |
+| `maxValues` | No | `number` | — | Effective selection maximum, bounded to 1–25; default is 1. |
+| `disabled` | No | `boolean` | — | Prevents the rendered control from accepting activation or changes. |
+| `kind` | Yes | `"user-select"` | — | Discriminator selecting this model variant. |
+| `entities` | Yes | `readonly UserSelectOptionView[]` | — | Resolved lookup maps or resolved menu entities, as specified by the owning model. No network lookup. |
+| `defaultValues` | No | `readonly SelectDefaultValue<"user">[]` | — | Initial local entity IDs with matching user/role/channel type; not accepted by string menus. |
+| `options` | Forbidden | `never` | — | String-menu choices with value/label; not accepted by entity menus. |
+| `channelTypes` | Forbidden | `never` | — | Filters supplied channel entities by their supplied channel type. |
+| `required` | No | `boolean` | — | Whether an argument must contain a nonblank value before local invocation. |
+
+#### Variant 3
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `placeholder` | No | `string` | — | Select prompt or concealed-media React placeholder as specified by the type. |
+| `minValues` | No | `number` | — | Minimum user-removal limit, bounded to 0–effective maximum; does not invent missing selections. |
+| `maxValues` | No | `number` | — | Effective selection maximum, bounded to 1–25; default is 1. |
+| `disabled` | No | `boolean` | — | Prevents the rendered control from accepting activation or changes. |
+| `kind` | Yes | `"role-select"` | — | Discriminator selecting this model variant. |
+| `entities` | Yes | `readonly RoleSelectOptionView[]` | — | Resolved lookup maps or resolved menu entities, as specified by the owning model. No network lookup. |
+| `defaultValues` | No | `readonly SelectDefaultValue<"role">[]` | — | Initial local entity IDs with matching user/role/channel type; not accepted by string menus. |
+| `options` | Forbidden | `never` | — | String-menu choices with value/label; not accepted by entity menus. |
+| `channelTypes` | Forbidden | `never` | — | Filters supplied channel entities by their supplied channel type. |
+| `required` | No | `boolean` | — | Whether an argument must contain a nonblank value before local invocation. |
+
+#### Variant 4
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `placeholder` | No | `string` | — | Select prompt or concealed-media React placeholder as specified by the type. |
+| `minValues` | No | `number` | — | Minimum user-removal limit, bounded to 0–effective maximum; does not invent missing selections. |
+| `maxValues` | No | `number` | — | Effective selection maximum, bounded to 1–25; default is 1. |
+| `disabled` | No | `boolean` | — | Prevents the rendered control from accepting activation or changes. |
+| `kind` | Yes | `"mentionable-select"` | — | Discriminator selecting this model variant. |
+| `entities` | Yes | `readonly (UserSelectOptionView \| RoleSelectOptionView)[]` | — | Resolved lookup maps or resolved menu entities, as specified by the owning model. No network lookup. |
+| `defaultValues` | No | `readonly SelectDefaultValue<"user" \| "role">[]` | — | Initial local entity IDs with matching user/role/channel type; not accepted by string menus. |
+| `options` | Forbidden | `never` | — | String-menu choices with value/label; not accepted by entity menus. |
+| `channelTypes` | Forbidden | `never` | — | Filters supplied channel entities by their supplied channel type. |
+| `required` | No | `boolean` | — | Whether an argument must contain a nonblank value before local invocation. |
+
+#### Variant 5
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `placeholder` | No | `string` | — | Select prompt or concealed-media React placeholder as specified by the type. |
+| `minValues` | No | `number` | — | Minimum user-removal limit, bounded to 0–effective maximum; does not invent missing selections. |
+| `maxValues` | No | `number` | — | Effective selection maximum, bounded to 1–25; default is 1. |
+| `disabled` | No | `boolean` | — | Prevents the rendered control from accepting activation or changes. |
+| `kind` | Yes | `"channel-select"` | — | Discriminator selecting this model variant. |
+| `entities` | Yes | `readonly ChannelSelectOptionView[]` | — | Resolved lookup maps or resolved menu entities, as specified by the owning model. No network lookup. |
+| `defaultValues` | No | `readonly SelectDefaultValue<"channel">[]` | — | Initial local entity IDs with matching user/role/channel type; not accepted by string menus. |
+| `channelTypes` | No | `readonly ChannelType[]` | — | Filters supplied channel entities by their supplied channel type. |
+| `options` | Forbidden | `never` | — | String-menu choices with value/label; not accepted by entity menus. |
+| `required` | No | `boolean` | — | Whether an argument must contain a nonblank value before local invocation. |
+
+### Valid example
+
+<CodeBlock language="ts">{"import type * as API from \"@arcscord/discord-ui\";\n\nconst author: API.MessageAuthor = { id: \"sam\", displayName: \"Sam\" };\nconst timestamp = \"2026-11-01T10:24:00Z\";\nconst message: API.MessageView = { id: \"message\", author, timestamp, body: { kind: \"text\", content: \"Hello\" } };\n\nconst example1: API.ModalSelectView = { id: \"topic\", kind: \"string-select\", options: [{ value: \"news\", label: \"News\" }], required: true };"}</CodeBlock>
+
+Related types: [SelectMenuView](/docs/api/models#selectmenuview).
+
+[Usage guide and runnable example](/docs/guides/interactions)
+
+## ModalValues
+
+<CodeBlock language="ts">{"import type { ModalValues } from \"@arcscord/discord-ui\";"}</CodeBlock>
+
+Submitted values keyed by field ID; file fields yield names.
+
+<CodeBlock language="ts">{"type ModalValues = Record<string, string[]>;"}</CodeBlock>
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `[key: string]` | Per key | `string[]` | — | Keys and values follow the mapping contract described above. |
+
+### Valid example
+
+<CodeBlock language="ts">{"import type * as API from \"@arcscord/discord-ui\";\n\nconst author: API.MessageAuthor = { id: \"sam\", displayName: \"Sam\" };\nconst timestamp = \"2026-11-01T10:24:00Z\";\nconst message: API.MessageView = { id: \"message\", author, timestamp, body: { kind: \"text\", content: \"Hello\" } };\n\nconst example1: API.ModalValues = { message: [\"Hello\"], notify: [\"true\"] };"}</CodeBlock>
+
+[Usage guide and runnable example](/docs/guides/messages)
+
+## ModalView
+
+<CodeBlock language="ts">{"import type { ModalView } from \"@arcscord/discord-ui\";"}</CodeBlock>
+
+Display snapshot of a modal; fromDiscordModal builds it from an API payload.
+
+<CodeBlock language="ts">{"type ModalView = {\n  id: string;\n  title: string;\n  components: readonly (LabelView | TextDisplayView)[];\n};"}</CodeBlock>
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `title` | Yes | `string` | — | Visible embed title with inline Markdown and emojis; mentions stay as text. Links only when the URL is allowed. |
+| `components` | Yes | `readonly (TextDisplayView \| LabelView)[]` | — | Ordered component nodes; the owning union determines which variants are allowed. |
+
+### Valid example
+
+<CodeBlock language="ts">{"import type * as API from \"@arcscord/discord-ui\";\n\nconst author: API.MessageAuthor = { id: \"sam\", displayName: \"Sam\" };\nconst timestamp = \"2026-11-01T10:24:00Z\";\nconst message: API.MessageView = { id: \"message\", author, timestamp, body: { kind: \"text\", content: \"Hello\" } };\n\nconst example1: API.ModalView = { id: \"feedback\", title: \"Feedback\", components: [{ id: \"intro\", kind: \"text-display\", content: \"Tell us more\" }] };"}</CodeBlock>
+
+Related types: [LabelView](/docs/api/models#labelview), [TextDisplayView](/docs/api/models#textdisplayview).
+
+[Usage guide and runnable example](/docs/guides/messages)
+
+## RadioGroupView
+
+<CodeBlock language="ts">{"import type { RadioGroupView } from \"@arcscord/discord-ui\";"}</CodeBlock>
+
+Single choice.
+
+<CodeBlock language="ts">{"type RadioGroupView = {\n  id: string;\n  kind: \"radio-group\";\n  options: readonly ChoiceOptionView[];\n  required?: boolean;\n  disabled?: boolean;\n};"}</CodeBlock>
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `kind` | Yes | `"radio-group"` | — | Discriminator selecting this model variant. |
+| `options` | Yes | `readonly ChoiceOptionView[]` | — | String-menu choices with value/label; not accepted by entity menus. |
+| `required` | No | `boolean` | — | Whether an argument must contain a nonblank value before local invocation. |
+| `disabled` | No | `boolean` | — | Prevents the rendered control from accepting activation or changes. |
+
+### Valid example
+
+<CodeBlock language="ts">{"import type * as API from \"@arcscord/discord-ui\";\n\nconst author: API.MessageAuthor = { id: \"sam\", displayName: \"Sam\" };\nconst timestamp = \"2026-11-01T10:24:00Z\";\nconst message: API.MessageView = { id: \"message\", author, timestamp, body: { kind: \"text\", content: \"Hello\" } };\n\nconst example1: API.RadioGroupView = { id: \"replies\", kind: \"radio-group\", options: [{ value: \"open\", label: \"Advice\" }] };"}</CodeBlock>
+
+Related types: [ChoiceOptionView](/docs/api/models#choiceoptionview).
+
+[Usage guide and runnable example](/docs/guides/messages)
+
+## TextInputView
+
+<CodeBlock language="ts">{"import type { TextInputView } from \"@arcscord/discord-ui\";"}</CodeBlock>
+
+Short or paragraph text field of a modal.
+
+<CodeBlock language="ts">{"type TextInputView = {\n  id: string;\n  kind: \"text-input\";\n  style?: \"short\" | \"paragraph\";\n  placeholder?: string;\n  value?: string;\n  required?: boolean;\n  minLength?: number;\n  maxLength?: number;\n  disabled?: boolean;\n};"}</CodeBlock>
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `kind` | Yes | `"text-input"` | — | Discriminator selecting this model variant. |
+| `style` | No | `"short" \| "paragraph"` | — | Button visual variant; premium is appearance, not a billing integration. |
+| `placeholder` | No | `string` | — | Select prompt or concealed-media React placeholder as specified by the type. |
+| `value` | No | `string` | — | Controlled draft or option value, as indicated by the type. |
+| `required` | No | `boolean` | — | Whether an argument must contain a nonblank value before local invocation. |
+| `minLength` | No | `number` | — | Minimum text length, validated by the browser. |
+| `maxLength` | No | `number` | — | Maximum text length, enforced by the browser. |
+| `disabled` | No | `boolean` | — | Prevents the rendered control from accepting activation or changes. |
+
+### Valid example
+
+<CodeBlock language="ts">{"import type * as API from \"@arcscord/discord-ui\";\n\nconst author: API.MessageAuthor = { id: \"sam\", displayName: \"Sam\" };\nconst timestamp = \"2026-11-01T10:24:00Z\";\nconst message: API.MessageView = { id: \"message\", author, timestamp, body: { kind: \"text\", content: \"Hello\" } };\n\nconst example1: API.TextInputView = { id: \"message\", kind: \"text-input\", style: \"paragraph\", required: true };"}</CodeBlock>
+
+[Usage guide and runnable example](/docs/guides/messages)
+
 </div>

@@ -14,7 +14,7 @@ describe("svelte public surface", () => {
     const components = Object.keys(react).filter(name => /^[A-Z]/u.test(name)).sort();
     const exports = Object.keys(svelte).filter(name => /^[A-Z]/u.test(name)).sort();
     expect(exports).toEqual(components);
-    expect(exports).toHaveLength(41);
+    expect(exports).toHaveLength(42);
     for (const name of exports)
       expect(svelte[name as keyof typeof svelte]).toBeTypeOf("function");
   });
@@ -200,5 +200,41 @@ describe("svelte embed inline Markdown", () => {
       if (url)
         expect(title).toMatch(/^(?:\s|<!--[^>]*-->)*<a href="https:\/\/example\.com\/ticket"/u);
     }
+  });
+});
+
+describe("svelte modal", () => {
+  it("renders the form fields of a modal view", () => {
+    const { body } = render(svelte.Modal, {
+      props: {
+        modal: {
+          id: "m",
+          title: "Feedback",
+          components: [
+            {
+              id: "a",
+              kind: "label",
+              label: "Expect",
+              component: {
+                id: "r",
+                kind: "radio-group",
+                options: [
+                  { value: "v", label: "Advice", default: true },
+                ],
+              },
+            },
+            {
+              id: "b",
+              kind: "label",
+              label: "Notify",
+              component: { id: "n", kind: "checkbox" },
+            },
+          ],
+        },
+      },
+    });
+    expect(body).toContain("Feedback");
+    expect(body).toContain("type=\"radio\"");
+    expect(body).toContain("type=\"checkbox\"");
   });
 });

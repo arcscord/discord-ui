@@ -51,8 +51,9 @@ body {
   font-size: 12px;
 }
 
-/* Media collections scroll inside the same fixed comparison viewport. */
-html[data-scenario="media"] #capture {
+/* Media collections and the long modal scroll inside the same fixed comparison viewport. */
+html[data-scenario="media"] #capture,
+html[data-scenario="modals"] #capture {
   height: 844px;
   overflow: auto;
 }
