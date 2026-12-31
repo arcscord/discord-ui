@@ -38,6 +38,7 @@ local simulation coverage; it is not Nuxt or live Discord certification.
 | MediaGallery | MediaGallery | MediaGalleryProps, MediaGallerySlots, MediaGalleryEmits | Shared SSR / docs component coverage; interaction scenarios in vue.spec.ts |
 | Sticker | Sticker | StickerProps, StickerSlots, StickerEmits | Shared SSR / docs component coverage; interaction scenarios in vue.spec.ts |
 | Video | Video | VideoProps, VideoSlots, VideoEmits | Shared SSR / docs component coverage; interaction scenarios in vue.spec.ts |
+| AutoModAlert | AutoModAlert | AutoModAlertProps, AutoModAlertSlots, AutoModAlertEmits | Shared SSR / docs component coverage; interaction scenarios in vue.spec.ts |
 | Message | Message | MessageProps, MessageSlots, MessageEmits | Shared SSR / docs component coverage; interaction scenarios in vue.spec.ts |
 | MessageContent | MessageContent | MessageContentProps, MessageContentSlots, MessageContentEmits | Shared SSR / docs component coverage; interaction scenarios in vue.spec.ts |
 | MessageFrame | MessageFrame | MessageFrameProps, MessageFrameSlots, MessageFrameEmits | Shared SSR / docs component coverage; interaction scenarios in vue.spec.ts |

@@ -270,6 +270,20 @@ export const componentExamples: ComponentExample[] = ([
     code: "() => <MessageHeader author={welcome.author} timestamp={welcome.timestamp} edited />",
   },
   {
+    id: "auto-mod-alert",
+    title: "AutoModAlert",
+    family: "Messages",
+    description: "Show a message flagged by AutoMod, with the matched words highlighted.",
+    code: `() => <AutoModAlert alert={{
+      id: "alert", badge: "OFFICIAL", timestamp: welcome.timestamp,
+      author: { id: "automod", displayName: "AutoMod" },
+      summary: "has blocked a message", member: welcome.author,
+      content: "Free nitro, click here", matched: "free nitro",
+      details: ["Keyword: free nitro", "Rule: Scams"],
+      actions: [{ id: "similar", label: "See similar messages" }],
+    }} />`,
+  },
+  {
     id: "message-timestamp",
     title: "MessageTimestamp",
     family: "Messages",

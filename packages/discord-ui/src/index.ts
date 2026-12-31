@@ -46,6 +46,8 @@ export { Sticker } from "./components/media/sticker";
 export type { StickerProps } from "./components/media/sticker";
 export { Video } from "./components/media/video";
 export type { VideoProps } from "./components/media/video";
+export { AutoModAlert } from "./components/message/auto-mod-alert";
+export type { AutoModAlertProps } from "./components/message/auto-mod-alert";
 export { Message } from "./components/message/message";
 export type { MessageProps } from "./components/message/message";
 export { MessageContent } from "./components/message/message-content";
@@ -69,6 +71,7 @@ export { defineTheme, themes, themeTokenProperties } from "./themes";
 export type { DiscordTheme, ThemeInput, ThemeName, ThemeOverrides, ThemeTokens } from "./themes";
 export type { ChannelCategoryView, ChannelListItemView, ChannelViewModel } from "@arcscord/discord-ui-core";
 export type { ChannelIcons } from "@arcscord/discord-ui-core";
+export type { AutoModActionView, AutoModAlertView } from "@arcscord/discord-ui-core";
 export type { ActionRowView, ButtonView, ChannelSelectMenuView, ChannelSelectOptionView, CollapsibleChild, CollapsibleItemView, CollapsibleView, ComponentHandlers, ComponentInteractionContext, ComponentsV2Body, ContainerChild, ContainerView, FileView, GalleryView, LinkButtonView, MentionableSelectMenuView, MenuActionItemView, MessageButtonView, MessageComponent, OverflowMenuGroupView, OverflowMenuView, PremiumButtonView, RoleSelectMenuView, RoleSelectOptionView, SectionView, SelectChannelType, SelectDefaultValue, SelectMenuView, SelectOptionView, SelectValues, SelectValuesByMessage, SeparatorView, StringSelectMenuView, StringSelectOptionView, TextDisplayView, ThumbnailSize, ThumbnailView, UserSelectMenuView, UserSelectOptionView } from "@arcscord/discord-ui-core";
 
 export type { AudioView, EmbedView, EntityView, MarkdownMessageBody, MediaView, MessageEntities, MessageMediaView, StickerView, VideoView } from "@arcscord/discord-ui-core";

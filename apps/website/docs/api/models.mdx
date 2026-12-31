@@ -153,6 +153,54 @@ Partial channel icon overrides keyed by channel type, with optional rules and lo
 
 [Usage guide and runnable example](/docs/guides/channels)
 
+## AutoModActionView
+
+<CodeBlock language="ts">{"import type { AutoModActionView } from \"@arcscord/discord-ui\";"}</CodeBlock>
+
+One action under an AutoMod alert, identified for onActionClick.
+
+<CodeBlock language="ts">{"type AutoModActionView = {\n  id: string;\n  label: string;\n};"}</CodeBlock>
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `label` | Yes | `string` | — | Visible control/choice text; supply a meaningful accessible name. |
+
+### Valid example
+
+<CodeBlock language="ts">{"import type * as API from \"@arcscord/discord-ui\";\n\nconst author: API.MessageAuthor = { id: \"sam\", displayName: \"Sam\" };\nconst timestamp = \"2026-11-01T10:24:00Z\";\nconst message: API.MessageView = { id: \"message\", author, timestamp, body: { kind: \"text\", content: \"Hello\" } };\n\nconst example1: API.AutoModActionView = { id: \"similar\", label: \"See similar messages\" };"}</CodeBlock>
+
+[Usage guide and runnable example](/docs/guides/messages)
+
+## AutoModAlertView
+
+<CodeBlock language="ts">{"import type { AutoModAlertView } from \"@arcscord/discord-ui\";"}</CodeBlock>
+
+Display data for one AutoMod alert. content is shown as escaped text; matched only drives highlighting.
+
+<CodeBlock language="ts">{"type AutoModAlertView = {\n  id: string;\n  /** The AutoMod system user. */\n  author: MessageAuthor;\n  /** Label of the verified system badge, such as \"OFFICIAL\"; omitted hides the badge. */\n  badge?: string;\n  /** Explicit ISO 8601 timestamp including a timezone. */\n  timestamp: string;\n  /** Sentence after the author name, as inline Markdown: \"has blocked a message in <#id>\". */\n  summary: string;\n  /** Author of the flagged message. */\n  member: MessageAuthor;\n  /** The flagged message, shown as plain text. */\n  content: string;\n  /** Part of `content` to highlight, matched without case. */\n  matched?: string;\n  /** Short facts under the message: keyword, rule, timeout. */\n  details?: readonly string[];\n  actions?: readonly AutoModActionView[];\n};"}</CodeBlock>
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `author` | Yes | `MessageAuthor` | — | Resolved author display metadata; not a fetch instruction. |
+| `badge` | No | `string` | — | Short host-formatted marker shown after the channel name. |
+| `timestamp` | Yes | `string` | — | Explicit ISO 8601 instant with a time-zone suffix (Z or offset). |
+| `summary` | Yes | `string` | — | Inline Markdown shown after the AutoMod author name. |
+| `member` | Yes | `MessageAuthor` | — | Author of the flagged message. |
+| `content` | Yes | `string` | — | Plain string or Markdown source as specified by the owning renderer. |
+| `matched` | No | `string` | — | Part of content to highlight, matched without case and taken literally. |
+| `details` | No | `readonly string[]` | — | Short facts under the flagged message: keyword, rule, timeout. |
+| `actions` | No | `readonly AutoModActionView[]` | — | Optional React action slot in the channel header. |
+
+### Valid example
+
+<CodeBlock language="ts">{"import type * as API from \"@arcscord/discord-ui\";\n\nconst author: API.MessageAuthor = { id: \"sam\", displayName: \"Sam\" };\nconst timestamp = \"2026-11-01T10:24:00Z\";\nconst message: API.MessageView = { id: \"message\", author, timestamp, body: { kind: \"text\", content: \"Hello\" } };\n\nconst example1: API.AutoModAlertView = { id: \"alert\", author, timestamp, summary: \"has blocked a message\", member: author, content: \"Hello\", matched: \"hello\" };"}</CodeBlock>
+
+Related types: [MessageAuthor](/docs/api/models#messageauthor), [AutoModActionView](/docs/api/models#automodactionview).
+
+[Usage guide and runnable example](/docs/guides/messages)
+
 ## ActionRowView
 
 <CodeBlock language="ts">{"import type { ActionRowView } from \"@arcscord/discord-ui\";"}</CodeBlock>

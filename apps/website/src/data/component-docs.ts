@@ -5,6 +5,7 @@ export const componentDocs = {
   Avatar: ["display-components", "messages"],
   Message: ["display-components", "messages"],
   MessageFrame: ["display-components", "messages"],
+  AutoModAlert: ["display-components", "messages"],
   MessageHeader: ["display-components", "messages"],
   MessageContent: ["display-components", "messages"],
   MessageTimestamp: ["display-components", "localization"],

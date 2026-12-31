@@ -63,6 +63,8 @@ export type { StickerProps } from "./media/Sticker.svelte";
 export { default as Sticker } from "./media/Sticker.svelte";
 export type { VideoProps } from "./media/Video.svelte";
 export { default as Video } from "./media/Video.svelte";
+export type { AutoModAlertProps } from "./message/AutoModAlert.svelte";
+export { default as AutoModAlert } from "./message/AutoModAlert.svelte";
 export type { MessageProps } from "./message/Message.svelte";
 export { default as Message } from "./message/Message.svelte";
 export type { MessageContentProps } from "./message/MessageContent.svelte";

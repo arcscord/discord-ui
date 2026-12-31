@@ -61,6 +61,8 @@ export { Sticker } from "./components/media/sticker";
 export type { StickerEmits, StickerProps, StickerSlots } from "./components/media/sticker";
 export { Video } from "./components/media/video";
 export type { VideoEmits, VideoProps, VideoSlots } from "./components/media/video";
+export { AutoModAlert } from "./components/message/auto-mod-alert";
+export type { AutoModAlertEmits, AutoModAlertProps, AutoModAlertSlots } from "./components/message/auto-mod-alert";
 export { Message } from "./components/message/message";
 export type { MessageEmits, MessageProps, MessageSlots } from "./components/message/message";
 export { MessageContent } from "./components/message/message-content";

@@ -3,6 +3,7 @@ export type { ChannelIcons } from "./channel-icons";
 export { defaultDisplayOptions, defaultMediaLabels } from "./display-options";
 export type { BaseDisplayOptions, UILabels, UnicodeEmojiOptions } from "./display-options";
 export type { MentionInteractionHandlers, MentionTarget, MessageInteractionHandlers, UserInteractionHandlers } from "./interactions";
+export type { AutoModActionView, AutoModAlertView } from "./model/automod";
 export type { ChannelCategoryView, ChannelListItemView, ChannelViewModel } from "./model/channel";
 export type { ActionRowView, ButtonView, ChannelSelectMenuView, ChannelSelectOptionView, CollapsibleChild, CollapsibleItemView, CollapsibleView, ComponentHandlers, ComponentInteractionContext, ComponentsV2Body, ContainerChild, ContainerView, FileView, GalleryView, LinkButtonView, MentionableSelectMenuView, MenuActionItemView, MessageButtonView, MessageComponent, OverflowMenuGroupView, OverflowMenuView, PremiumButtonView, RoleSelectMenuView, RoleSelectOptionView, SectionView, SelectChannelType, SelectDefaultValue, SelectMenuView, SelectOptionView, SelectValues, SelectValuesByMessage, SeparatorView, StringSelectMenuView, StringSelectOptionView, TextDisplayView, ThumbnailSize, ThumbnailView, UserSelectMenuView, UserSelectOptionView } from "./model/components";
 export type { AudioView, EmbedView, EntityView, MarkdownMessageBody, MediaView, MessageEntities, MessageMediaView, StickerView, VideoView } from "./model/content";
@@ -13,6 +14,7 @@ export type { SlashCommand, SlashCommandArgument, SlashCommandHandler, SlashComm
 export type { ThreadMessageView, ThreadSummaryView, ThreadView } from "./model/thread";
 export { defineTheme, resolveTheme, themes, themeStyle, themeTokenProperties } from "./themes";
 export type { DiscordTheme, ThemeInput, ThemeName, ThemeOverrides, ThemeStyle, ThemeTokens } from "./themes";
+export { splitAutoModMatch } from "./utils/automod";
 export { decodeWaveform, formatMediaTime, mediaProgressBackground } from "./utils/media";
 export { defaultMessageGroupWindowMinutes, groupMessages, messageDayKey, shouldGroupMessages } from "./utils/message-grouping";
 export type { GroupableMessage, MessageGroupingOptions } from "./utils/message-grouping";

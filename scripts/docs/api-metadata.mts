@@ -4,6 +4,7 @@ export const componentNotes: Record<string, string> = {
   Avatar: "Loads an allowed avatar URL or displays a deterministic initial/color fallback. Blocked and failed images use the fallback. Appearance is supplied by the application; this component has only image-failure state.",
   Message: "Renders a complete classic or Components V2 snapshot, with optional reply, edits, reactions, mentioned highlight, ephemeral notice and thread summary. Callbacks report intent; the host updates the model. Ephemeral is appearance, not authorization. Body Markdown/V2 and embeds use the wrapper reference time or message timestamp.",
   MessageFrame: "Composes explicit avatar, reply, header, body and footer React slots. Its mentioned prop enables the host-supplied message highlight. It supplies a default style scope when standalone; it does not normalize a MessageView or add send/interaction handlers.",
+  AutoModAlert: "Renders the alert Discord's AutoMod posts for a flagged message: system header, flagged message with the matched text highlighted, short facts and actions. Callbacks report intent; the host applies any moderation.",
   MessageHeader: "Combines Author and MessageTimestamp. The edited marker is a boolean display choice and needs no edit timestamp.",
   MessageContent: "Displays a plain content string as escaped text. Choose Markdown when formatting and entity tokens should be interpreted.",
   MessageTimestamp: "Formats an explicit ISO instant with a time zone using the wrapper locale/timeZone. Invalid timestamps render the translated invalid label; no current clock is substituted.",
@@ -43,6 +44,12 @@ export const componentNotes: Record<string, string> = {
 };
 
 export const propertyNotes: Record<string, string> = {
+  alert: "AutoMod alert snapshot; every label in it is supplied and translated by the host.",
+  onActionClick: "Called with the alert ID and the action ID when an action button is activated.",
+  summary: "Inline Markdown shown after the AutoMod author name.",
+  member: "Author of the flagged message.",
+  matched: "Part of content to highlight, matched without case and taken literally.",
+  details: "Short facts under the flagged message: keyword, rule, timeout.",
   file: "Resolved file display metadata; HTTP(S) links are separate from the image media policy.",
   users: "User mention lookup map keyed by string ID.",
   channels: "Channel mention lookup map keyed by string ID.",

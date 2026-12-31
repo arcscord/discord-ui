@@ -28,6 +28,7 @@ const packageImports = {
   MessageComponents: true,
   MessageContent: true,
   MessageFrame: true,
+  AutoModAlert: true,
   MessageHeader: true,
   MessageList: true,
   MessageTimestamp: true,

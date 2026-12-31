@@ -28,6 +28,15 @@ content props accept typed Svelte snippets.
 | **onUserContextMenu** | No | `((author: MessageAuthor, event: MouseEvent) => void) \| undefined` |
 | **author** | Yes | `MessageAuthor` |
 
+## AutoModAlert
+
+| Prop | Required | Type |
+| --- | --- | --- |
+| **onUserClick** | No | `((author: MessageAuthor, event: MouseEvent) => void) \| undefined` |
+| **onUserContextMenu** | No | `((author: MessageAuthor, event: MouseEvent) => void) \| undefined` |
+| **alert** | Yes | `AutoModAlertView` |
+| **onActionClick** | No | `((alertId: string, actionId: string) => void) \| undefined` |
+
 ## Avatar
 
 | Prop | Required | Type |
